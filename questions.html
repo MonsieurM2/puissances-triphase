@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body class="page page--questions">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -43,7 +43,7 @@
       <p class="lede">Des questions courtes, dans l'esprit du TP, avec la réponse cachée. Filtrez par thème, répondez mentalement, puis ouvrez la carte. Dix minutes suffisent pour faire le tour.</p>
       <div class="pagehead__meta">
         <span class="pill">24 questions</span>
-        <span class="pill">6 thèmes</span>
+        <span class="pill">5 thèmes</span>
         <span class="pill">Réponses masquées</span>
       </div>
     </div>
@@ -120,7 +120,7 @@
         <details>
           <summary><span class="qnum">06</span><span>Quelle est la différence entre P, Q et S&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
           <div class="ans">
-            <p><strong>P</strong> est la puissance active (W), celle qui travaille ou chauffe. <strong>Q</strong> est la puissance réactive (var), échangée par les inductances et les condensateurs. <strong>S</strong> est la puissance apparente (VA) : <span class="f">S = U·I</span>. On a <span class="f">S² = P² + Q²</span>.</p>
+            <p><strong>P</strong> est la puissance active (W), celle qui travaille ou chauffe. <strong>Q</strong> est la puissance réactive (var), échangée par les inductances et les condensateurs. <strong>S</strong> est la puissance apparente (VA). En triphasé équilibré, <span class="f">S = √3 · U · I</span> (U entre phases, I de ligne) ; pour un dipôle seul, <span class="f">S = U · I</span>. On a toujours <span class="f">S² = P² + Q²</span>.</p>
           </div>
         </details>
       </article>
@@ -236,9 +236,9 @@
 
       <article class="qcard" data-theme="charges">
         <details>
-          <summary><span class="qnum">19</span><span>Pourquoi L diminue-t-elle quand le courant augmente&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <summary><span class="qnum">19</span><span>Pourquoi les valeurs de L diminuent-elles d'un relevé à l'autre&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
           <div class="ans">
-            <p>Parce que le noyau magnétique de l'inductance variable sature. La perméabilité baisse, la réluctance augmente et L chute : 0,47 H à 3,70 A, 0,16 H à 5,95 A. C'est pour cela que le sujet demande de démarrer au maximum.</p>
+            <p>Parce que le banc d'inductances est réglable : entre chaque mesure, on diminue l'inductance pour faire monter le courant. On obtient 0,47 H à 3,70 A, 0,23 H à 4,71 A et 0,16 H à 5,95 A. Une saturation du noyau pourrait aussi faire baisser L, mais ces essais ne la démontrent pas.</p>
           </div>
         </details>
       </article>
@@ -274,7 +274,7 @@
         <details>
           <summary><span class="qnum">23</span><span>Où monte le neutre des capacités quand le fil est retiré&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
           <div class="ans">
-            <p>À <strong>63,5 V</strong> : les deux condensateurs égaux de R et T forment un diviseur, et leur point commun se place au milieu de V<sub>R</sub> et V<sub>T</sub>. Chaque condensateur ne voit plus que 110 V au lieu de 145 V.</p>
+            <p>À <strong>63,5 V</strong> : les deux condensateurs égaux de R et T forment un diviseur, et leur point commun se place au milieu de V<sub>R</sub> et V<sub>T</sub>. En configuration A, les deux condensateurs encore en service voyaient 145 V (phase R) et 84 V (phase T). En B, ils voient tous les deux 110 V : celui de R est moins sollicité, celui de T davantage.</p>
           </div>
         </details>
       </article>

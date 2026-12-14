@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body class="page page--cours">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -136,20 +136,20 @@
         <div class="tablewrap">
           <table>
             <caption>Définitions et unités</caption>
-            <thead><tr><th scope="col">Grandeur</th><th scope="col">Symbole</th><th scope="col">Unité</th><th scope="col">Expression</th></tr></thead>
+            <thead><tr><th scope="col">Grandeur</th><th scope="col">Symbole</th><th scope="col">Unité</th><th scope="col">Expression (dipôle)</th></tr></thead>
             <tbody>
-              <tr><td>Puissance active</td><td>P</td><td>watt (W)</td><td>U · I · cos φ</td></tr>
-              <tr><td>Puissance réactive</td><td>Q</td><td>voltampère réactif (var)</td><td>U · I · sin φ</td></tr>
-              <tr><td>Puissance apparente</td><td>S</td><td>voltampère (VA)</td><td>U · I</td></tr>
+              <tr><td>Puissance active</td><td>P</td><td>watt (W)</td><td>V · I · cos φ</td></tr>
+              <tr><td>Puissance réactive</td><td>Q</td><td>voltampère réactif (var)</td><td>V · I · sin φ</td></tr>
+              <tr><td>Puissance apparente</td><td>S</td><td>voltampère (VA)</td><td>V · I</td></tr>
             </tbody>
           </table>
         </div>
-        <p>En triphasé équilibré, on multiplie par <span class="f">√3</span> avec la tension composée :</p>
+        <p>En triphasé équilibré, avec la tension composée <span class="f">U</span> et le courant de ligne <span class="f">I</span>, on multiplie par <span class="f">√3</span> :</p>
         <div class="fblock">P = √3 · U · I · cos φ
 Q = √3 · U · I · sin φ
 S = √3 · U · I
 S² = P² + Q²</div>
-        <p>Par phase, les mêmes relations s'écrivent avec la tension simple : <span class="f">P = 3 V I cos φ</span>, <span class="f">Q = 3 V I sin φ</span>.</p>
+        <p>Pour les trois phases en étoile, avec la tension simple : <span class="f">P = 3 V I cos φ</span>, <span class="f">Q = 3 V I sin φ</span>.</p>
         <figure class="figure">
           <img src="assets/img/fig-power.svg" width="580" height="390" alt="Triangle des puissances : la puissance active P sur l'axe horizontal, la réactive Q sur l'axe vertical et l'apparente S en hypoténuse.">
           <figcaption><b>Figure 2</b><span>Triangle des puissances. L'angle au sommet est le déphasage φ ; <span class="f">cos φ = P / S</span>.</span></figcaption>
@@ -225,7 +225,7 @@ tan φ = Q / P = √3 · (P₁ − P₂) / (P₁ + P₂)</div>
 
         <div class="callout callout--key">
           <span class="callout__label">Convention du TP</span>
-          <p>Le sujet écrit <span class="f">P₁ = U I cos(π/6 − φ)</span> et <span class="f">Q = √3(P₁ − P₂)</span>. Cela suppose W1 sur la phase T. Si vous échangez les deux wattmètres, P₁ et P₂ s'échangent : la somme ne change pas, la différence change de signe. Vérifiez toujours quelle pince est sur quelle phase.</p>
+          <p>Le sujet écrit <span class="f">P₁ = U I cos(π/6 − φ)</span> et <span class="f">Q = √3(P₁ − P₂)</span>. Cela suppose W1 sur la phase T (L1 dans le schéma du PDF). Si vous échangez les deux wattmètres, P₁ et P₂ s'échangent : la somme ne change pas, la différence change de signe. Vérifiez toujours quelle pince est sur quelle phase.</p>
         </div>
 
         <h3>Et si la charge est déséquilibrée ?</h3>

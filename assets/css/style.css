@@ -1442,7 +1442,7 @@ td .unit { color: var(--muted); font-size: 10px; }
   .hero .lede { font-size: 15.5px; }
   .hero__stats { max-width: none; }
   .hero__stats strong { font-size: 21px; }
-  .hero__stats span { font-size: 8.5px; }
+  .hero__stats span { font-size: 9.5px; }
   .cta { margin: 26px 0 30px; }
   .btn { flex: 1 1 auto; }
   .section { padding: 60px 0; }
@@ -1498,6 +1498,16 @@ td .unit { color: var(--muted); font-size: 10px; }
   .readings { grid-template-columns: 1fr; }
   .calc__in { grid-template-columns: 1fr; }
   .calc__out { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .figure figcaption { flex-wrap: wrap; }
+  .figure figcaption::after {
+    content: "Glissez le schéma pour le voir en entier";
+    flex-basis: 100%;
+    color: var(--muted);
+    font-style: italic;
+  }
 }
 
 /* ---------- impression ---------- */

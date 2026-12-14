@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body class="page page--tp">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -81,14 +81,14 @@
         </figure>
 
         <h3>La convention de mesure de ce corrigé</h3>
-        <p>Pour toutes les parties, <strong>W1 est le wattmètre de la phase T</strong> (circuit tension entre T et S) et <strong>W2 celui de la phase R</strong> (circuit tension entre R et S). C'est la convention du sujet : elle donne <span class="f">P₁ = U I cos(30° − φ)</span> et <span class="f">P₂ = U I cos(30° + φ)</span>. La charge est en étoile et le neutre du réseau n'est pas utilisé.</p>
+        <p>Pour toutes les parties, <strong>W1 est le wattmètre de la phase T</strong> (circuit tension entre T et S) et <strong>W2 celui de la phase R</strong> (circuit tension entre R et S). Le schéma du PDF place W1 sur L1 et W2 sur L2, avec retour sur L3 : notre choix est la même mesure avec les phases renommées (L1 = T, L2 = R, L3 = S). Avec ce choix, <span class="f">P₁ = U I cos(30° − φ)</span> et <span class="f">P₂ = U I cos(30° + φ)</span>, comme dans le sujet. La charge est en étoile et le neutre du réseau n'est pas utilisé.</p>
         <figure class="figure">
           <img src="assets/img/fig-2w.svg" width="940" height="540" alt="Schéma du montage des deux wattmètres sur une charge en étoile, avec W2 sur la phase R et W1 sur la phase T.">
           <figcaption><b>Figure A</b><span>Montage de référence. Les deux circuits tension aboutissent sur la phase S ; les circuits courant sont en série avec R et T.</span></figcaption>
         </figure>
 
         <h3>Deux séries de valeurs pour 2.1</h3>
-        <p>La feuille de calcul du groupe donne <span class="f">U = 406,2 V</span> et <span class="f">I = 3,22 A</span>. Une photo prise au même moment affiche 409,5 V et 3,30 A. L'écart de 0,8 % est normal : réseau, précision des appareils, échauffement des résistances. Les calculs ci-dessous utilisent la feuille, et les photos sont données comme contrôle.</p>
+        <p>La feuille de calcul du groupe donne <span class="f">U = 406,2 V</span> et <span class="f">I = 3,22 A</span>. Une photo prise au même moment affiche 409,5 V et 3,30 A. L'écart est de 0,8 % sur U et de 2,5 % sur I (3,30 A contre 3,22 A) : c'est normal (réseau, précision des appareils, échauffement des résistances). Les calculs ci-dessous utilisent la feuille, et les photos sont données comme contrôle.</p>
       </section>
 
       <section class="part" id="partie-2-1">
@@ -286,6 +286,10 @@ C₇₅ = 3 511 / (3 × 236,3² × 314,16) = 66,7 µF</div>
               <span class="callout__label">Piège</span>
               <p>Utilisez <span class="f">V = 236,3 V</span>, pas <span class="f">U = 409,2 V</span>. Avec U, vous obtiendriez une capacité trois fois trop petite. Dans un montage triangle, en revanche, chaque condensateur voit U : la formule changerait.</p>
             </div>
+            <figure class="photo photo--narrow">
+              <img src="assets/img/sheet-2-2.jpg" width="750" height="1000" alt="Feuille de calcul du groupe pour le 2.2 : les trois réglages et les capacités correspondantes." loading="lazy">
+              <figcaption><b>La feuille</b><span>Relevé du groupe à 400 V : C ≈ 22,4 / 44,8 / 67,2 µF. Au 50 %, la feuille écrit Q = −2 250 var ; avec ses lectures (675 W et 1 775 W), Q vaut −1 905 var. Le tableau ci-dessus est refait avec les relevés des photos.</span></figcaption>
+            </figure>
           </div>
         </article>
 
@@ -369,7 +373,7 @@ cos φ = P / S = 2 430 / 2 663 = 0,913
 L₁ = 3 × 236,4² / (1 139 × 314,16) = 0,468 H
 L₂ = 3 × 236,0² / (2 295 × 314,16) = 0,232 H
 L₃ = 3 × 236,5² / (3 417 × 314,16) = 0,156 H</div>
-            <p>Soit <strong>L ≈ 0,47 H ; 0,23 H ; 0,16 H</strong>. La valeur baisse quand le courant augmente : l'inductance variable sature. C'est pour cela que le sujet demande de démarrer au maximum, puis de réduire le réglage pour atteindre les courants voulus.</p>
+            <p>Soit <strong>L ≈ 0,47 H ; 0,23 H ; 0,16 H</strong>. Ces trois valeurs correspondent aux trois réglages du banc, choisis pour obtenir les courants cibles. Le sujet demande de démarrer au réglage maximal puis de réduire l'inductance : c'est le réglage qui change. Une saturation du noyau pourrait aussi faire baisser L avec le courant, mais elle n'est pas mesurée ici.</p>
           </div>
         </article>
 
@@ -400,7 +404,7 @@ L₃ = 3 × 236,5² / (3 417 × 314,16) = 0,156 H</div>
             </tbody>
           </table>
         </div>
-        <p class="table-note">À courant égal, la puissance active est presque la même, mais le signe de Q s'inverse. C'est la signature de deux charges réactives opposées.</p>
+        <p class="table-note">À faible courant, P est proche (2 353 W en 2.2 contre 2 430 W en 2.3). Aux courants plus élevés, P en 2.3 dépasse celle du 2.2 de 3 à 10 % à cause des pertes série de l'inductance. Le signe de Q, lui, s'inverse : c'est la signature de deux charges réactives opposées.</p>
 
         <div class="callout">
           <span class="callout__label">Bilan 2.3</span>
@@ -419,6 +423,15 @@ L₃ = 3 × 236,5² / (3 417 × 314,16) = 0,156 H</div>
 
         <p>Le réseau variable est réglé à <strong>220 V entre phases</strong>, soit <span class="f">V = 127 V</span> entre phase et neutre. La charge résistive vaut toujours <span class="f">R = 72 Ω</span> par phase. Le banc de condensateurs est à 75 %, soit <span class="f">C = 66,7 µF</span> par phase, mais le condensateur de la phase S est débranché : les branches R et T gardent R ∥ C, la branche S n'a que R.</p>
         <p>Les deux étoiles ont leurs neutres reliés en un point <span class="f">N′</span>. Ce point n'est pas relié au neutre du réseau : le système reste à trois fils.</p>
+
+        <h3>Manipulation</h3>
+        <ol class="steps">
+          <li>Régler le réseau variable à 220 V entre phases ; vérifier V = 127 V.</li>
+          <li>Garder R = 72 Ω par phase et le banc de condensateurs à 75 % (C = 66,7 µF).</li>
+          <li>Débrancher le condensateur de la phase S.</li>
+          <li>Réaliser le montage de la figure B, puis mesurer I₁, I₂, P₁ et P₂.</li>
+          <li>Retirer le fil entre les deux neutres et refaire les mesures (figure E).</li>
+        </ol>
 
         <div class="readings">
           <div><span>Réseau</span><strong>220 <em>V</em></strong></div>
@@ -450,7 +463,7 @@ L₃ = 3 × 236,5² / (3 417 × 314,16) = 0,156 H</div>
             <p>Avant la déconnexion, les trois branches sont identiques : R ∥ C sur chaque phase. L'impédance d'une branche vaut :</p>
             <div class="fblock">Y = 1/R + jCω = 1/72 + j(66,7·10⁻⁶ × 314,16)
 Z = 1/|Y| = 39,8 Ω        I = V / Z = 127 / 39,8 = 3,2 A</div>
-            <p>Le courant de ligne est donc d'environ <strong>3,2 A</strong> sur les trois phases. C'est la valeur à vérifier à la pince avant de débrancher C<sub>S</sub>. Après la déconnexion, les courants ne sont plus égaux : 3,67 A et 2,22 A sur les deux lignes mesurées.</p>
+            <p>Le courant de ligne est donc d'environ <strong>3,2 A</strong> sur les trois phases. C'est une valeur calculée (non relevée sur la feuille du groupe), à vérifier à la pince avant de débrancher C<sub>S</sub>. Après la déconnexion, les courants ne sont plus égaux : 3,67 A et 2,22 A sur les deux lignes mesurées.</p>
           </div>
         </article>
 
@@ -697,7 +710,7 @@ Q = −2 × 66,7·10⁻⁶ × 314,16 × 110² = −507 var</div>
               <li>Une lecture négative est possible : garder le signe.</li>
               <li>Un condensateur sur une charge résistive augmente le courant.</li>
               <li>Le neutre lié entre deux charges n'est pas le neutre du réseau.</li>
-              <li>Une inductance sature : L dépend du courant.</li>
+              <li>Le banc d'inductances est réglable : L dépend du réglage ; la saturation n'est pas mesurée ici.</li>
             </ul>
           </div>
         </div>
@@ -708,7 +721,7 @@ Q = −2 × 66,7·10⁻⁶ × 314,16 × 110² = −507 var</div>
       <section class="part" id="sources">
         <h2>Sources et remarques</h2>
         <p>Le sujet est le TP « Puissances en triphasé », Électricité 2<sup>e</sup> année, X. Galtier et J. Pigeron, 17/03/2020. Il est disponible en <a href="assets/docs/TP_Puiss_tri.pdf">PDF</a>.</p>
-        <p>Les valeurs viennent des feuilles de calcul du groupe et des photos prises sur le banc. Les photos des appareils et des afficheurs sont reproduites avec les valeurs lues. Les trois feuilles de calcul du TP (2.1, 3A et 3B) sont également reproduites. Les pages manuscrites relatives à l'autre TP (hystérésis, circuit magnétique) ne sont pas reprises ici : elles ne concernent pas les puissances en triphasé.</p>
+        <p>Les valeurs viennent des feuilles de calcul du groupe et des photos prises sur le banc. Les photos des appareils et des afficheurs sont reproduites avec les valeurs lues. Les quatre feuilles de calcul du TP (2.1, 2.2, 3A et 3B) sont reproduites. Les pages manuscrites relatives à l'autre TP (hystérésis, circuit magnétique) ne sont pas reprises ici : elles ne concernent pas les puissances en triphasé.</p>
         <p>Les écarts de 1 à 2 % entre la feuille et les afficheurs sont normaux. Un relevé de TP n'est jamais exact au watt près : c'est la cohérence des ordres de grandeur et des signes qui compte.</p>
       </section>
 
