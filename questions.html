@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions flash — Puissances en triphasé</title>
+<meta name="description" content="24 questions courtes avec réponses pour réviser les puissances en triphasé : réseau, puissances, mesure, charges et neutre.">
+<meta name="theme-color" content="#101917">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
+</head>
+<body class="page page--questions">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="index.html" aria-label="Puissances en triphasé, accueil">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#15201E"/>
+        <path d="M14 46 L32 14 L50 46 Z" fill="none" stroke="#B44A22" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M24 40 L40 40" stroke="#F7F4ED" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__txt"><strong>Puissances</strong><span>en triphasé</span></span>
+    </a>
+    <button class="navbtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="cours.html">Cours</a>
+      <a href="tp.html">TP&nbsp;corrigé</a>
+      <a href="questions.html" aria-current="page">S'entraîner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="pagehead">
+    <div class="wrap pagehead__in">
+      <p class="eyebrow">Questions supplémentaires</p>
+      <h1>24 questions pour vérifier.</h1>
+      <p class="lede">Des questions courtes, dans l'esprit du TP, avec la réponse cachée. Filtrez par thème, répondez mentalement, puis ouvrez la carte. Dix minutes suffisent pour faire le tour.</p>
+      <div class="pagehead__meta">
+        <span class="pill">24 questions</span>
+        <span class="pill">6 thèmes</span>
+        <span class="pill">Réponses masquées</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap" style="padding: 40px 0 88px;">
+    <div class="callout" style="margin-top: 0;">
+      <span class="callout__label">Mode d'emploi</span>
+      <p>Cliquez sur une question pour voir la réponse. Les questions sont indépendantes : vous pouvez commencer par le thème qui vous bloque. Les valeurs renvoient aux relevés du <a href="tp.html">TP&nbsp;corrigé</a>.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrer les questions par thème">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">Toutes <span class="count">24</span></button>
+      <button class="chip" type="button" data-filter="reseau" aria-pressed="false">Réseau <span class="count">5</span></button>
+      <button class="chip" type="button" data-filter="puissances" aria-pressed="false">Puissances <span class="count">5</span></button>
+      <button class="chip" type="button" data-filter="mesure" aria-pressed="false">Mesure <span class="count">6</span></button>
+      <button class="chip" type="button" data-filter="charges" aria-pressed="false">Charges <span class="count">4</span></button>
+      <button class="chip" type="button" data-filter="neutre" aria-pressed="false">Neutre <span class="count">4</span></button>
+    </div>
+
+    <div class="qtools">
+      <span class="qcount">24 questions affichées</span>
+      <button class="btn btn--outline btn--sm" type="button" id="toggle-all" data-open="false">Tout déplier</button>
+    </div>
+
+    <div class="qgrid">
+
+      <article class="qcard" data-theme="reseau">
+        <details>
+          <summary><span class="qnum">01</span><span>Pourquoi la tension composée vaut-elle √3 fois la tension simple&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>Deux tensions simples de même valeur V, décalées de 120°, ont une différence de valeur <span class="f">2 V sin 60° = √3 V</span>. Sur un réseau 230/400 V : V = 230 V, U = 400 V.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="reseau">
+        <details>
+          <summary><span class="qnum">02</span><span>Que vaut la somme des trois tensions instantanées d'un système équilibré&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>Elle vaut <strong>zéro à chaque instant</strong>. C'est pour cela que le courant de neutre est nul quand la charge est équilibrée.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="reseau">
+        <details>
+          <summary><span class="qnum">03</span><span>Pourquoi le neutre est-il nécessaire avec une charge déséquilibrée en étoile&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>Il fixe le potentiel du point neutre. Chaque phase garde alors <span class="f">V = U/√3</span>. Sans lui, le point neutre se déplace : dans le TP, les tensions deviennent 145 V, 162 V et 84 V au lieu de 127 V.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="reseau">
+        <details>
+          <summary><span class="qnum">04</span><span>Quelle est la différence entre un montage étoile et un montage triangle&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p><strong>Étoile :</strong> un point commun N, chaque élément voit <span class="f">V = U/√3</span> et <span class="f">I<sub>ligne</sub> = I<sub>élément</sub></span>. <strong>Triangle :</strong> une boucle R-S-T, chaque élément voit U et <span class="f">I<sub>ligne</sub> = √3 I<sub>élément</sub></span>. Un même jeu de résistances consomme trois fois plus en triangle.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="reseau">
+        <details>
+          <summary><span class="qnum">05</span><span>Que signifient « 400 V – 10 A » sur la source du TP&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>400 V est la tension composée entre phases ; 10 A est le courant maximal que la source peut fournir par ligne. Il faut vérifier que le courant de ligne reste sous cette valeur : dans le TP, il monte au maximum à 6 A.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="puissances">
+        <details>
+          <summary><span class="qnum">06</span><span>Quelle est la différence entre P, Q et S&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p><strong>P</strong> est la puissance active (W), celle qui travaille ou chauffe. <strong>Q</strong> est la puissance réactive (var), échangée par les inductances et les condensateurs. <strong>S</strong> est la puissance apparente (VA) : <span class="f">S = U·I</span>. On a <span class="f">S² = P² + Q²</span>.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="puissances">
+        <details>
+          <summary><span class="qnum">07</span><span>Pourquoi appelle-t-on cos φ le facteur de puissance&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>Parce que <span class="f">P = S · cos φ</span> : il donne la part de la puissance apparente réellement transformée en puissance active. Plus il est faible, plus le courant est élevé pour la même puissance utile.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="puissances">
+        <details>
+          <summary><span class="qnum">08</span><span>Que vaut la puissance réactive d'une résistance pure&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p><strong>0 var.</strong> Le courant est en phase avec la tension (φ = 0), donc <span class="f">Q = U I sin φ = 0</span>. Dans le 2.1, P₁ = P₂ le confirme.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="puissances">
+        <details>
+          <summary><span class="qnum">09</span><span>Que vaut la puissance active d'un condensateur parfait&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p><strong>0 W.</strong> Il ne consomme pas d'énergie active ; il échange de la puissance réactive, avec Q &lt; 0. C'est pourquoi P reste à 2,36 kW dans le 2.2 même quand on ajoute les condensateurs.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="puissances">
+        <details>
+          <summary><span class="qnum">10</span><span>Une charge absorbe P = 2,0 kW et Q = −1,5 kvar. Est-elle inductive ou capacitive&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p><strong>Capacitive</strong>, car Q est négatif. <span class="f">S = √(2,0² + 1,5²) = 2,5 kVA</span> et <span class="f">cos φ = P/S = 0,80</span>.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="mesure">
+        <details>
+          <summary><span class="qnum">11</span><span>Pourquoi un wattmètre a-t-il quatre bornes&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>Deux bornes pour le <strong>circuit courant</strong>, branché en série, et deux pour le <strong>circuit tension</strong>, branché en dérivation. Le wattmètre multiplie u(t) par i(t) et en fait la moyenne : <span class="f">P = U I cos φ</span>.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="mesure">
+        <details>
+          <summary><span class="qnum">12</span><span>Que se passe-t-il si on branche le circuit tension d'un wattmètre en série&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>Le circuit tension a une forte impédance : en série, il ouvre le circuit. Le dipôle n'est plus alimenté, la mesure est fausse et le wattmètre peut être endommagé. Il doit toujours être en dérivation.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="mesure">
+        <details>
+          <summary><span class="qnum">13</span><span>Pourquoi P₁ = P₂ sur une charge résistive équilibrée&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>Parce que φ = 0 : <span class="f">P₁ = U I cos(30° − 0)</span> et <span class="f">P₂ = U I cos(30° + 0)</span>. Les deux angles sont égaux, donc les deux lectures aussi. Chacune vaut <span class="f">U I cos 30° = P/2</span>.</p>
+            <p>Attention : cela ne veut pas dire que chaque wattmètre mesure une phase. Il lit la tension composée et le courant de ligne.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="mesure">
+        <details>
+          <summary><span class="qnum">14</span><span>Que vaut P₁ − P₂ quand φ = 0&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p><strong>0 W.</strong> Donc <span class="f">Q = √3(P₁ − P₂) = 0</span> : la charge est résistive. C'est le test le plus rapide d'un relevé.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="mesure">
+        <details>
+          <summary><span class="qnum">15</span><span>Pourquoi Q = √3(P₁ − P₂) n'est-elle plus valable en déséquilibré&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>La démonstration suppose trois courants égaux et un seul déphasage φ. En déséquilibré, il n'y a plus de φ unique : la différence P₁ − P₂ ne représente plus le réactif total. Il faut calculer Q à partir des éléments (C, L) ou le mesurer autrement.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="mesure">
+        <details>
+          <summary><span class="qnum">16</span><span>Pourquoi P = P₁ + P₂ reste-t-elle valable en déséquilibré&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>C'est le théorème de Blondel : pour n fils, n − 1 wattmètres dont les circuits tension sont référencés à un même fil suffisent pour mesurer la puissance active totale. En triphasé trois fils, deux wattmètres donnent P, même si les courants sont différents. C'est le cas de la partie 3.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="charges">
+        <details>
+          <summary><span class="qnum">17</span><span>Comment calcule-t-on la capacité C à partir de Q&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>En étoile : <span class="f">C = |Q| / (3 V² ω)</span>, avec <span class="f">V = U/√3</span> et <span class="f">ω = 2πf = 314 rad/s</span>. Exemple à 75 % : <span class="f">3 511 / (3 × 236,3² × 314) = 66,7 µF</span>.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="charges">
+        <details>
+          <summary><span class="qnum">18</span><span>Comment calcule-t-on l'inductance L à partir de Q&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>En étoile : <span class="f">L = 3 V² / (Q ω)</span>, avec Q &gt; 0. Exemple à 3,70 A : <span class="f">3 × 236,4² / (1 139 × 314) = 0,47 H</span>.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="charges">
+        <details>
+          <summary><span class="qnum">19</span><span>Pourquoi L diminue-t-elle quand le courant augmente&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>Parce que le noyau magnétique de l'inductance variable sature. La perméabilité baisse, la réluctance augmente et L chute : 0,47 H à 3,70 A, 0,16 H à 5,95 A. C'est pour cela que le sujet demande de démarrer au maximum.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="charges">
+        <details>
+          <summary><span class="qnum">20</span><span>Pourquoi le courant augmente-t-il quand on ajoute des condensateurs à la charge résistive&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>La charge résistive est déjà à cos φ = 1 : elle ne consomme aucun réactif. Les condensateurs ajoutent un courant réactif, donc |Q| et I augmentent. À 75 %, I passe de 3,3 A à 6,0 A. Un condensateur ne réduit le courant que s'il compense une charge inductive.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="neutre">
+        <details>
+          <summary><span class="qnum">21</span><span>Pourquoi relier les deux neutres dans la partie 3&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>Pour donner aux deux étoiles un même point <span class="f">N′</span>, qui reste flottant : il n'est pas relié au neutre du réseau. Le lien permet au courant de déséquilibre de circuler entre les deux charges. Il est nécessaire parce que la charge capacitive est déséquilibrée (condensateur de S débranché).</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="neutre">
+        <details>
+          <summary><span class="qnum">22</span><span>Que devient le neutre des résistances quand on retire le fil&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>Il reste à <strong>0 V</strong>. Les trois résistances sont égales : l'étoile est équilibrée et son neutre reste au centre du triangle, même sans fil. Chaque résistance continue de voir 127 V, et <span class="f">P = 3V²/R = 672 W</span>.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="neutre">
+        <details>
+          <summary><span class="qnum">23</span><span>Où monte le neutre des capacités quand le fil est retiré&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p>À <strong>63,5 V</strong> : les deux condensateurs égaux de R et T forment un diviseur, et leur point commun se place au milieu de V<sub>R</sub> et V<sub>T</sub>. Chaque condensateur ne voit plus que 110 V au lieu de 145 V.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="qcard" data-theme="neutre">
+        <details>
+          <summary><span class="qnum">24</span><span>Peut-on calculer Q avec deux wattmètres dans la partie 3&nbsp;?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="ans">
+            <p><strong>Non</strong>, la charge est déséquilibrée : la formule <span class="f">√3(P₁ − P₂)</span> est fausse (elle donnerait 32 var). Mais Q se calcule directement à partir des condensateurs : <span class="f">Q = −2 C ω V<sub>C</sub>² = −507 var</span>. La charge est capacitive.</p>
+          </div>
+        </details>
+      </article>
+
+    </div>
+
+    <div class="callout callout--key" style="margin-top: 36px;">
+      <span class="callout__label">Pour aller plus loin</span>
+      <p>Les questions 1, 13 et 21 sont celles qui reviennent le plus souvent à l'oral. Si vous savez les expliquer avec un schéma, le reste suit. Le <a href="tp.html">corrigé du TP</a> contient les calculs complets et les photos.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">
+          <img src="assets/img/favicon.svg" alt="" width="30" height="30">
+          <strong>Puissances en triphasé</strong>
+        </div>
+        <p>Site de révision du TP d'électricité 2<sup>e</sup> année. Les valeurs sont celles du banc ; elles varient de quelques pour cent d'une table à l'autre.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <a href="cours.html">Cours</a>
+        <a href="tp.html">TP&nbsp;corrigé</a>
+        <a href="questions.html">Questions flash</a>
+      </div>
+      <div>
+        <h3>Sources</h3>
+        <a href="assets/docs/TP_Puiss_tri.pdf">Le sujet (PDF)</a>
+        <a href="tp.html#sources">Photos et relevés</a>
+        <a href="cours.html#formulaire">Formulaire</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>TP Puissances en triphasé · X. Galtier et J. Pigeron · 17/03/2020</span>
+      <span>Relevés du groupe · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=3" defer></script>
+</body>
+</html>

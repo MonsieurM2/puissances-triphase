@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le cours — Puissances en triphasé</title>
+<meta name="description" content="Cours complet sur les puissances en triphasé : tensions simples et composées, étoile et triangle, P/Q/S, wattmètre, méthode des deux wattmètres, charges R, L, C et neutre flottant.">
+<meta name="theme-color" content="#101917">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
+</head>
+<body class="page page--cours">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="index.html" aria-label="Puissances en triphasé, accueil">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#15201E"/>
+        <path d="M14 46 L32 14 L50 46 Z" fill="none" stroke="#B44A22" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M24 40 L40 40" stroke="#F7F4ED" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__txt"><strong>Puissances</strong><span>en triphasé</span></span>
+    </a>
+    <button class="navbtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="cours.html" aria-current="page">Cours</a>
+      <a href="tp.html">TP corrigé</a>
+      <a href="questions.html">S'entraîner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="pagehead">
+    <div class="wrap pagehead__in">
+      <p class="eyebrow">Cours</p>
+      <h1>Les puissances en triphasé.</h1>
+      <p class="lede">Les notions du TP, dans l'ordre : le réseau, les couplages, les trois puissances, la mesure, les charges et le neutre. Des schémas, des formules, et un calculateur pour vérifier un relevé.</p>
+      <div class="pagehead__meta">
+        <span class="pill">9 chapitres</span>
+        <span class="pill">Schémas inclus</span>
+        <span class="pill">Niveau 2e année</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap doc">
+    <div class="doc__main">
+
+      <section class="lesson" id="reseau">
+        <span class="lesson__num">Chapitre 01</span>
+        <h2>Le réseau triphasé</h2>
+        <p class="lede">Trois tensions alternatives de même valeur, décalées de 120° l'une par rapport à l'autre. C'est la définition du triphasé équilibré.</p>
+        <p>On note les trois tensions simples <span class="f">v<sub>R</sub></span>, <span class="f">v<sub>S</sub></span> et <span class="f">v<sub>T</sub></span>. Chacune est mesurée entre une phase et le point neutre <span class="f">N</span>. Leur valeur efficace est <span class="f">V</span>, et elles sont décalées de 120°.</p>
+        <figure class="figure">
+          <img src="assets/img/fig-v3.svg" width="800" height="300" alt="Trois sinusoïdes de même amplitude, décalées de 120 degrés, sur une période de 20 millisecondes.">
+          <figcaption><b>Figure 1</b><span>Trois tensions simples équilibrées. À chaque instant, la somme v<sub>R</sub> + v<sub>S</sub> + v<sub>T</sub> est nulle.</span></figcaption>
+        </figure>
+
+        <h3>Tension simple, tension composée</h3>
+        <p>La tension entre deux phases s'appelle tension composée. On la note <span class="f">u<sub>RS</sub></span>, <span class="f">u<sub>ST</sub></span> ou <span class="f">u<sub>TR</sub></span>, et sa valeur efficace est <span class="f">U</span>. Sur un réseau équilibré :</p>
+        <div class="fblock">U = √3 · V        V = U / √3        U = 2 · V · sin 60°</div>
+        <p>Un réseau noté <strong>230/400 V</strong> donne 230 V entre phase et neutre, et 400 V entre phases. Un réseau noté <strong>127/220 V</strong> donne 127 V et 220 V. Le TP utilise les deux : 400 V pour les parties 2.1 à 2.3, puis 220 V pour la partie 3.</p>
+        <div class="callout callout--key">
+          <span class="callout__label">À retenir</span>
+          <p>On utilise <span class="f">V</span> pour la tension <em>par élément</em> (phase-neutre) et <span class="f">U</span> pour la tension <em>entre phases</em>. La confusion entre les deux est l'erreur la plus fréquente dans les calculs de C et de L.</p>
+        </div>
+
+        <h3>Pourquoi 120° ?</h3>
+        <p>Trois enroulements identiques, décalés d'un tiers de tour dans l'alternateur, produisent trois tensions de même fréquence, décalées de 120°. La somme vectorielle est nulle : <span class="f">V<sub>R</sub> + V<sub>S</sub> + V<sub>T</sub> = 0</span>. C'est aussi pourquoi, dans une charge équilibrée, le courant de neutre est nul.</p>
+        <p>L'ordre des phases importe pour le sens de rotation d'un moteur, pas pour la valeur des puissances. Le TP branche R, S, T dans l'ordre du bornier.</p>
+      </section>
+
+      <section class="lesson" id="couplages">
+        <span class="lesson__num">Chapitre 02</span>
+        <h2>Étoile et triangle</h2>
+        <p class="lede">Deux façons de brancher trois récepteurs identiques sur les trois phases. Les tensions et les courants ne se répartissent pas de la même manière.</p>
+        <div class="grid2">
+          <figure class="figure">
+            <img src="assets/img/fig-star.svg" width="800" height="520" alt="Trois résistances montées en étoile entre les phases R, S, T et un point neutre N.">
+            <figcaption><b>Étoile</b><span>Chaque récepteur est entre une phase et le neutre N.</span></figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="assets/img/fig-delta.svg" width="760" height="470" alt="Trois résistances montées en triangle entre les phases R, S et T, sans neutre.">
+            <figcaption><b>Triangle</b><span>Chaque récepteur est entre deux phases.</span></figcaption>
+          </figure>
+        </div>
+
+        <h3>Montage étoile</h3>
+        <ul>
+          <li>Le courant de ligne est égal au courant dans chaque élément : <span class="f">I<sub>ligne</sub> = I<sub>élément</sub></span>.</li>
+          <li>Chaque élément voit la tension simple : <span class="f">V<sub>élément</sub> = U / √3</span>.</li>
+          <li>Avec trois éléments identiques, le point neutre reste au potentiel du neutre du réseau : aucun courant ne circule dans le fil de neutre.</li>
+          <li>Si les éléments sont différents, le neutre devient nécessaire pour garder <span class="f">U/√3</span> sur chaque élément. Sans lui, le point neutre se déplace (chapitre 7).</li>
+        </ul>
+
+        <h3>Montage triangle</h3>
+        <ul>
+          <li>Chaque élément voit la tension composée : <span class="f">U<sub>élément</sub> = U</span>.</li>
+          <li>Le courant de ligne est la somme de deux courants d'éléments décalés de 60°, d'où <span class="f">I<sub>ligne</sub> = √3 · I<sub>élément</sub></span> pour une charge équilibrée.</li>
+          <li>Il n'y a pas de point neutre.</li>
+        </ul>
+
+        <div class="tablewrap">
+          <table>
+            <caption>Comparaison des deux couplages, charge équilibrée</caption>
+            <thead><tr><th scope="col">Couplage</th><th scope="col">Tension par élément</th><th scope="col">Courant de ligne</th><th scope="col">Neutre</th></tr></thead>
+            <tbody>
+              <tr><td>Étoile</td><td>U / √3</td><td>I</td><td>Inutile si équilibrée</td></tr>
+              <tr><td>Triangle</td><td>U</td><td>√3 · I</td><td>Aucun</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout__label">Piège classique</span>
+          <p>Un même jeu de trois résistances consomme <strong>trois fois plus</strong> en triangle qu'en étoile. Chaque résistance voit √3 fois plus de tension, donc 3 fois plus de puissance. Ce n'est pas la formule <span class="f">P = √3 U I cos φ</span> qui change : ce sont U et I de la charge.</p>
+        </div>
+
+        <h3>Puissance totale</h3>
+        <p>Pour une charge équilibrée, la puissance active s'écrit de la même façon dans les deux couplages :</p>
+        <div class="fblock">P = 3 · V · I · cos φ = √3 · U · I · cos φ</div>
+        <p><span class="f">V</span> est la tension simple, <span class="f">U</span> la tension composée, et <span class="f">I</span> le courant de ligne. C'est cette expression que l'on utilise avec les deux wattmètres.</p>
+        <p><a href="tp.html#partie-2-1">Voir l'application dans le TP 2.1 →</a></p>
+      </section>
+
+      <section class="lesson" id="puissances">
+        <span class="lesson__num">Chapitre 03</span>
+        <h2>Les trois puissances</h2>
+        <p class="lede">P pour ce qui travaille, Q pour ce qui s'échange, S pour ce qui est fourni. Les trois sont liées par un triangle rectangle.</p>
+        <div class="tablewrap">
+          <table>
+            <caption>Définitions et unités</caption>
+            <thead><tr><th scope="col">Grandeur</th><th scope="col">Symbole</th><th scope="col">Unité</th><th scope="col">Expression</th></tr></thead>
+            <tbody>
+              <tr><td>Puissance active</td><td>P</td><td>watt (W)</td><td>U · I · cos φ</td></tr>
+              <tr><td>Puissance réactive</td><td>Q</td><td>voltampère réactif (var)</td><td>U · I · sin φ</td></tr>
+              <tr><td>Puissance apparente</td><td>S</td><td>voltampère (VA)</td><td>U · I</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>En triphasé équilibré, on multiplie par <span class="f">√3</span> avec la tension composée :</p>
+        <div class="fblock">P = √3 · U · I · cos φ
+Q = √3 · U · I · sin φ
+S = √3 · U · I
+S² = P² + Q²</div>
+        <p>Par phase, les mêmes relations s'écrivent avec la tension simple : <span class="f">P = 3 V I cos φ</span>, <span class="f">Q = 3 V I sin φ</span>.</p>
+        <figure class="figure">
+          <img src="assets/img/fig-power.svg" width="580" height="390" alt="Triangle des puissances : la puissance active P sur l'axe horizontal, la réactive Q sur l'axe vertical et l'apparente S en hypoténuse.">
+          <figcaption><b>Figure 2</b><span>Triangle des puissances. L'angle au sommet est le déphasage φ ; <span class="f">cos φ = P / S</span>.</span></figcaption>
+        </figure>
+
+        <h3>Signe de Q et nature de la charge</h3>
+        <ul>
+          <li><strong>Résistance :</strong> φ = 0, Q = 0, cos φ = 1.</li>
+          <li><strong>Inductance :</strong> le courant est en retard, φ &gt; 0, Q &gt; 0. La charge absorbe de la puissance réactive.</li>
+          <li><strong>Condensateur :</strong> le courant est en avance, φ &lt; 0, Q &lt; 0. La charge fournit de la puissance réactive.</li>
+        </ul>
+        <p>Le facteur de puissance <span class="f">cos φ</span> mesure la part de la puissance apparente réellement transformée en puissance active. Un moteur typique est autour de 0,8 ; une charge résistive à 1. Plus il est faible, plus le courant est élevé pour la même puissance utile.</p>
+        <div class="callout">
+          <span class="callout__label">Pour le TP</span>
+          <p>Le relevé 2.2 donne Q négatif : le banc de condensateurs rend la charge capacitive. Le relevé 2.3 donne Q positif : les inductances la rendent inductive. C'est le signe de Q qui distingue les deux.</p>
+        </div>
+      </section>
+
+      <section class="lesson" id="wattmetre">
+        <span class="lesson__num">Chapitre 04</span>
+        <h2>Le wattmètre</h2>
+        <p class="lede">Un appareil à quatre bornes : deux pour le courant, deux pour la tension. Il multiplie les deux signaux et en fait la moyenne.</p>
+        <figure class="figure">
+          <img src="assets/img/fig-watt.svg" width="680" height="360" alt="Schéma d'un wattmètre : un circuit courant en série avec le dipôle et un circuit tension en dérivation.">
+          <figcaption><b>Figure 3</b><span>Le circuit courant (CC) est traversé par I ; le circuit tension (CT) est soumis à U. La puissance lue est <span class="f">P = U · I · cos φ</span>.</span></figcaption>
+        </figure>
+        <p>Le circuit courant est placé <strong>en série</strong> avec le dipôle : il est traversé par le courant I. Le circuit tension est placé <strong>en dérivation</strong> : il est soumis à la tension U. Le wattmètre calcule la valeur moyenne de <span class="f">u(t) · i(t)</span>, ce qui donne la puissance active en watts.</p>
+        <p>Dans le TP, les deux wattmètres sont des PX 120. Ils affichent directement U, I et P. Le circuit tension a une forte impédance : il ne détourne qu'un courant négligeable.</p>
+
+        <h3>Le sens des connexions</h3>
+        <p>Un wattmètre est polarisé : le courant doit entrer par la borne marquée. Si on inverse le circuit courant, la lecture change de signe. Ce n'est pas une panne : avec deux wattmètres, une lecture négative est possible, et il faut la conserver telle quelle dans la somme.</p>
+        <div class="callout callout--warn">
+          <span class="callout__label">Piège</span>
+          <p>Ne jamais brancher le circuit tension en série : il est traversé par un courant quasi nul, le dipôle n'est plus alimenté et la mesure est fausse. De même, vérifier le calibre tension (400 V) avant de mettre sous tension.</p>
+        </div>
+      </section>
+
+      <section class="lesson" id="deux-wattmetres">
+        <span class="lesson__num">Chapitre 05</span>
+        <h2>La méthode des deux wattmètres</h2>
+        <p class="lede">Deux wattmètres bien branchés donnent P et Q d'une charge équilibrée. C'est le cœur du TP.</p>
+        <p>Les deux circuits courant sont en série avec deux phases (ici R et T). Les deux circuits tension sont branchés entre leur phase et la troisième (S). Le point commun des tensions est donc S.</p>
+        <figure class="figure">
+          <img src="assets/img/fig-2w.svg" width="940" height="540" alt="Deux wattmètres sur une charge en étoile : W2 sur la phase R, W1 sur la phase T, les deux circuits tension reliés à la phase S.">
+          <figcaption><b>Figure 4</b><span>Montage du TP : W2 sur R (tension R-S), W1 sur T (tension T-S). La charge est en étoile, le neutre n'est pas relié.</span></figcaption>
+        </figure>
+
+        <h3>Ce que lit chaque wattmètre</h3>
+        <p>Avec <span class="f">φ</span> le déphasage du courant de phase par rapport à la tension simple (φ &gt; 0 si le courant est en retard) :</p>
+        <div class="fblock">P₁ = U · I · cos(30° − φ)
+P₂ = U · I · cos(30° + φ)</div>
+        <p>La démonstration tient en une ligne : <span class="f">u<sub>TS</sub></span> est en retard de 30° sur <span class="f">v<sub>T</sub></span>, et <span class="f">u<sub>RS</sub></span> est en avance de 30° sur <span class="f">v<sub>R</sub></span>. Les angles entre tension composée et courant valent donc 30° − φ et 30° + φ.</p>
+        <figure class="figure">
+          <img src="assets/img/fig-phasors.svg" width="760" height="670" alt="Diagramme de Fresnel montrant les tensions simples, les tensions composées U RS et U TS, et les courants de ligne avec les angles 30 plus phi et 30 moins phi.">
+          <figcaption><b>Figure 5</b><span>Diagramme de Fresnel pour φ = 50°. Les deux angles utiles sont 30° + φ et 30° − φ.</span></figcaption>
+        </figure>
+
+        <h3>Les deux formules à retenir</h3>
+        <p>En additionnant et en soustrayant les deux lectures :</p>
+        <div class="fblock">P₁ + P₂ = √3 · U · I · cos φ = P
+P₁ − P₂ = U · I · sin φ = Q / √3</div>
+        <p>D'où :</p>
+        <div class="fblock">P = P₁ + P₂
+Q = √3 · (P₁ − P₂)
+tan φ = Q / P = √3 · (P₁ − P₂) / (P₁ + P₂)</div>
+
+        <h3>Trois cas à connaître</h3>
+        <ul>
+          <li><strong>φ = 0 :</strong> P₁ = P₂ = P/2. Les deux wattmètres lisent la même valeur.</li>
+          <li><strong>φ = 60° :</strong> l'une des deux lectures s'annule. Au-delà, elle devient négative : |φ| &gt; 60° donne une lecture négative.</li>
+          <li><strong>φ = ±90° :</strong> P₁ = −P₂ ; la somme est nulle. C'est le cas d'une charge purement réactive.</li>
+        </ul>
+
+        <div class="callout callout--key">
+          <span class="callout__label">Convention du TP</span>
+          <p>Le sujet écrit <span class="f">P₁ = U I cos(π/6 − φ)</span> et <span class="f">Q = √3(P₁ − P₂)</span>. Cela suppose W1 sur la phase T. Si vous échangez les deux wattmètres, P₁ et P₂ s'échangent : la somme ne change pas, la différence change de signe. Vérifiez toujours quelle pince est sur quelle phase.</p>
+        </div>
+
+        <h3>Et si la charge est déséquilibrée ?</h3>
+        <p>La somme <span class="f">P = P₁ + P₂</span> reste valable pour un système à trois fils, même si les courants sont différents : c'est le théorème de Blondel. En revanche, <span class="f">Q = √3(P₁ − P₂)</span> suppose un seul φ et des courants égaux. Elle ne s'applique plus.</p>
+        <div class="callout callout--warn">
+          <span class="callout__label">Attention</span>
+          <p>Deux wattmètres ne suffisent pas pour un système à quatre fils (neutre du réseau utilisé). Il en faudrait trois. Dans le TP, le neutre du réseau n'est jamais utilisé : même quand les deux charges partagent un point neutre, le système vu par la source reste à trois fils.</p>
+        </div>
+        <p><a href="tp.html#partie-2-2">Voir la méthode appliquée aux relevés 2.2 et 2.3 →</a></p>
+      </section>
+
+      <section class="lesson" id="charges">
+        <span class="lesson__num">Chapitre 06</span>
+        <h2>Charges R, L, C</h2>
+        <p class="lede">Trois composants, trois comportements. La résistance consomme, l'inductance absorbe du réactif, le condensateur en fournit.</p>
+        <div class="grid2">
+          <figure class="figure">
+            <img src="assets/img/fig-rc.svg" width="820" height="520" alt="Trois branches en étoile, chacune formée d'une résistance en parallèle avec un condensateur.">
+            <figcaption><b>R ∥ C</b><span>Charge du 2.2 : la résistance et le condensateur sont en parallèle sur chaque phase.</span></figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="assets/img/fig-rl.svg" width="820" height="520" alt="Trois branches en étoile, chacune formée d'une résistance en parallèle avec une inductance.">
+            <figcaption><b>R ∥ L</b><span>Charge du 2.3 : même montage, avec une inductance variable à la place du condensateur.</span></figcaption>
+          </figure>
+        </div>
+
+        <h3>Résistance</h3>
+        <p>Le courant est en phase avec la tension : <span class="f">φ = 0</span>, <span class="f">Q = 0</span>. Toute la puissance est active. Dans une étoile, chaque résistance dissipe <span class="f">P<sub>R</sub> = V² / R</span>.</p>
+
+        <h3>Inductance</h3>
+        <p>Le courant est en retard de 90° sur la tension. L'inductance absorbe de la puissance réactive : <span class="f">Q &gt; 0</span>. Sa réactance vaut <span class="f">X<sub>L</sub> = Lω</span> et, pour une étoile :</p>
+        <div class="fblock">Q = 3 · V² / (L · ω)        L = 3 · V² / (Q · ω)</div>
+        <p>Une inductance réelle a aussi une résistance : c'est pourquoi la puissance active P ne reste pas exactement égale à celle des résistances seules.</p>
+
+        <h3>Condensateur</h3>
+        <p>Le courant est en avance de 90°. Le condensateur fournit de la puissance réactive : <span class="f">Q &lt; 0</span>. Sa réactance vaut <span class="f">X<sub>C</sub> = 1/(Cω)</span> et, pour une étoile :</p>
+        <div class="fblock">C = |Q| / (3 · V² · ω)        ω = 2πf = 314 rad/s à 50 Hz</div>
+
+        <h3>Compensation</h3>
+        <p>Mettre des condensateurs en parallèle sur une charge inductive réduit Q et le courant de ligne, sans changer P. Le courant est minimal quand <span class="f">Q<sub>C</sub> = −Q<sub>L</sub></span>, c'est-à-dire cos φ = 1. Si on dépasse, la charge devient capacitive et le courant remonte.</p>
+        <div class="callout callout--warn">
+          <span class="callout__label">Piège du TP</span>
+          <p>Dans le 2.2, la charge résistive a déjà Q = 0. Tout condensateur ajouté la rend donc capacitive : la puissance P ne change pas, mais le courant augmente. Ce n'est pas une compensation, c'est une surcompensation dès le premier réglage.</p>
+        </div>
+        <div class="callout">
+          <span class="callout__label">Ordre de grandeur</span>
+          <p>À 236 V par phase, 1 kvar de réactif correspond à environ 19 µF. Le banc du TP monte jusqu'à 66,7 µF à 75 %, soit environ 3,5 kvar.</p>
+        </div>
+      </section>
+
+      <section class="lesson" id="neutre">
+        <span class="lesson__num">Chapitre 07</span>
+        <h2>Le neutre et le déséquilibre</h2>
+        <p class="lede">Le fil de neutre fixe le potentiel du point commun. Sans lui, une charge déséquilibrée déplace ce point et change les tensions par phase.</p>
+
+        <h3>Charge équilibrée</h3>
+        <p>Trois impédances identiques en étoile se partagent les trois tensions simples. Le point neutre reste au centre du triangle des tensions : <span class="f">V<sub>N′N</sub> = 0</span>. Le fil de neutre ne porte aucun courant et n'est pas nécessaire.</p>
+
+        <h3>Charge déséquilibrée, avec neutre</h3>
+        <p>Si les trois impédances diffèrent, les courants diffèrent aussi. Le neutre relié au réseau impose <span class="f">V<sub>N′N</sub> = 0</span> : chaque phase garde sa tension simple <span class="f">V = U/√3</span>. Le neutre transporte la somme des trois courants.</p>
+
+        <h3>Charge déséquilibrée, sans neutre</h3>
+        <p>Le point neutre n'est plus fixé. Il prend le potentiel qui annule la somme des courants. On le calcule avec la loi des nœuds en admittances :</p>
+        <div class="fblock">V<sub>N′N</sub> = Σ (Y<sub>i</sub> · V<sub>i</sub>) / Σ Y<sub>i</sub></div>
+        <p>Les tensions par phase deviennent <span class="f">V<sub>iN′</sub> = V<sub>i</sub> − V<sub>N′N</sub></span>. Elles ne valent plus 127 V : l'une monte, l'autre descend. C'est exactement ce que montre la partie 3 du TP.</p>
+        <figure class="figure">
+          <img src="assets/img/fig-neutral.svg" width="940" height="710" alt="Construction graphique du point neutre N' : triangle des tensions RST, cercles de construction et tensions simples déplacées.">
+          <figcaption><b>Figure 6</b><span>Le point N′ se construit à l'intersection des cercles de rayon RN′ et SN′. Ici R = 72 Ω et C = 66,7 µF : N′ est à 45 V du neutre, avec V<sub>RN′</sub> = 145 V, V<sub>SN′</sub> = 162 V et V<sub>TN′</sub> = 84 V.</span></figcaption>
+        </figure>
+
+        <h3>Le cas du TP</h3>
+        <p>Dans la partie 3, les deux charges ont leurs neutres reliés : elles partagent un point <span class="f">N′</span> qui n'est pas relié au neutre du réseau. Le système reste à trois fils. Le point N′ se déplace à 45 V, et la puissance active totale se calcule avec les trois tensions déplacées :</p>
+        <div class="fblock">P = V<sub>RN′</sub>² / R + V<sub>SN′</sub>² / R + V<sub>TN′</sub>² / R = 757 W</div>
+        <p>Quand on retire le fil entre les deux neutres, chaque étoile retrouve son propre point neutre. L'étoile de résistances est équilibrée : son neutre reste à 0 V. L'étoile de condensateurs ne l'est pas (la phase S est ouverte) : son neutre monte à 63 V.</p>
+        <div class="callout callout--key">
+          <span class="callout__label">À retenir</span>
+          <p>Une charge équilibrée n'a pas besoin du neutre. Une charge déséquilibrée en étoile en a besoin pour conserver la tension simple sur chaque phase. En triangle, il n'y a pas de neutre : les tensions restent celles du réseau, mais les courants de ligne deviennent différents.</p>
+        </div>
+        <p><a href="tp.html#partie-3">Voir la partie 3 du TP, calculs et construction →</a></p>
+      </section>
+
+      <section class="lesson" id="formulaire">
+        <span class="lesson__num">Chapitre 08</span>
+        <h2>Formulaire</h2>
+        <p class="lede">Les relations à savoir par cœur pour le compte rendu. Les unités sont celles du TP.</p>
+        <div class="tablewrap">
+          <table>
+            <caption>Formules du TP</caption>
+            <thead><tr><th scope="col">Grandeur</th><th scope="col">Relation</th><th scope="col">Remarque</th></tr></thead>
+            <tbody>
+              <tr><td>Tension composée</td><td>U = √3 · V</td><td>V = tension simple</td></tr>
+              <tr><td>Puissance active</td><td>P = √3 · U · I · cos φ</td><td>charge équilibrée</td></tr>
+              <tr><td>Puissance réactive</td><td>Q = √3 · U · I · sin φ</td><td>Q &lt; 0 si capacitif</td></tr>
+              <tr><td>Puissance apparente</td><td>S = √3 · U · I</td><td>S² = P² + Q²</td></tr>
+              <tr><td>Deux wattmètres</td><td>P = P₁ + P₂</td><td>toujours, en 3 fils</td></tr>
+              <tr><td>Réactif</td><td>Q = √3 · (P₁ − P₂)</td><td>charge équilibrée seulement</td></tr>
+              <tr><td>Déphasage</td><td>tan φ = Q / P</td><td>signe de Q = nature</td></tr>
+              <tr><td>Résistance</td><td>R = V / I = P / (3 I²)</td><td>en étoile</td></tr>
+              <tr><td>Condensateur</td><td>C = |Q| / (3 V² ω)</td><td>en étoile</td></tr>
+              <tr><td>Inductance</td><td>L = 3 V² / (Q ω)</td><td>en étoile</td></tr>
+              <tr><td>Point neutre</td><td>V<sub>N′N</sub> = Σ Y<sub>i</sub>V<sub>i</sub> / Σ Y<sub>i</sub></td><td>sans neutre</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout--key">
+          <span class="callout__label">Valeurs du TP</span>
+          <p>R = 72 Ω · C = 21,9 / 44,5 / 66,7 µF · L = 0,47 / 0,23 / 0,16 H · U = 406 V (2.1) et 220 V (partie 3) · V = 127 V en partie 3.</p>
+        </div>
+
+        <div id="calculateur">
+        <div class="calc" id="calc">
+          <div class="calc__head">
+            <h3>Vérifier un relevé</h3>
+            <span>U · I · P₁ · P₂</span>
+          </div>
+          <div class="calc__body">
+            <div class="calc__in">
+              <div class="field"><label for="calc-u">U (V)</label><input id="calc-u" type="number" inputmode="decimal" step="0.1" value="409.4"></div>
+              <div class="field"><label for="calc-i">I (A)</label><input id="calc-i" type="number" inputmode="decimal" step="0.01" value="3.755"></div>
+              <div class="field"><label for="calc-p1">P₁ (W)</label><input id="calc-p1" type="number" inputmode="decimal" step="0.1" value="1544"></div>
+              <div class="field"><label for="calc-p2">P₂ (W)</label><input id="calc-p2" type="number" inputmode="decimal" step="0.1" value="886.2"></div>
+            </div>
+            <div class="calc__out">
+              <div class="metric"><span>P = P₁ + P₂</span><strong id="out-p">—</strong></div>
+              <div class="metric"><span>Q = √3 (P₁ − P₂)</span><strong id="out-q">—</strong></div>
+              <div class="metric"><span>S = √3 · U · I</span><strong id="out-s">—</strong></div>
+              <div class="metric"><span>φ</span><strong id="out-phi">—</strong></div>
+              <div class="metric"><span>cos φ = P / S</span><strong id="out-cos">—</strong></div>
+              <div class="metric"><span>Nature</span><strong id="out-nature">—</strong></div>
+              <p class="calc__verdict" id="out-verdict">Entrez U, I, P₁ et P₂ pour vérifier le relevé.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+        <p class="table-note">Les valeurs sont préremplies avec le relevé 2.3 à 3,70 A. La formule de Q suppose une charge équilibrée ; en déséquilibré, calculez Q à partir des éléments.</p>
+      </section>
+
+      <section class="lesson" id="erreurs">
+        <span class="lesson__num">Chapitre 09</span>
+        <h2>Les erreurs fréquentes</h2>
+        <div class="tablewrap">
+          <table class="table--text">
+            <caption>À vérifier avant de rendre le compte rendu</caption>
+            <thead><tr><th scope="col">Erreur</th><th scope="col">Correction</th></tr></thead>
+            <tbody>
+              <tr><td>Utiliser U dans le calcul de C ou de L</td><td>On utilise la tension simple V = U/√3 dans les formules par phase.</td></tr>
+              <tr><td>Oublier le signe de Q</td><td>Q &lt; 0 pour un condensateur, Q &gt; 0 pour une inductance. Le signe change la nature de la charge.</td></tr>
+              <tr><td>Appliquer Q = √3(P₁ − P₂) en déséquilibré</td><td>La formule n'est valable que si les trois courants sont égaux et φ unique.</td></tr>
+              <tr><td>Croire que P₁ = P₂ signifie « une phase par wattmètre »</td><td>Chaque wattmètre lit U·I·cos 30° ; la somme vaut P, mais aucun ne mesure la puissance d'une phase seule.</td></tr>
+              <tr><td>Relier le neutre « par sécurité »</td><td>Une charge équilibrée n'en a pas besoin. Le neutre devient utile si la charge est déséquilibrée.</td></tr>
+              <tr><td>Croire qu'un condensateur réduit toujours le courant</td><td>Il le réduit seulement s'il compense un réactif inductif. Sur une charge résistive, il l'augmente.</td></tr>
+              <tr><td>Confondre P et S</td><td>P se lit en watts, S en voltampères. P = S cos φ ; P = S seulement si cos φ = 1.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <span class="callout__label">Pour finir</span>
+          <p>Refaites le calcul du 2.1 sans regarder la correction, puis vérifiez avec le calculateur. Si P₁ et P₂ sont égaux, Q doit être nul : c'est le test le plus rapide.</p>
+        </div>
+        <p><a class="btn btn--outline btn--sm" href="tp.html">Passer au TP corrigé</a></p>
+      </section>
+
+    </div>
+
+    <aside class="toc" aria-label="Sommaire du cours">
+      <h2>Sommaire</h2>
+      <ol>
+        <li><a href="#reseau">01 · Le réseau</a></li>
+        <li><a href="#couplages">02 · Étoile et triangle</a></li>
+        <li><a href="#puissances">03 · P, Q et S</a></li>
+        <li><a href="#wattmetre">04 · Le wattmètre</a></li>
+        <li><a href="#deux-wattmetres">05 · Deux wattmètres</a></li>
+        <li><a href="#charges">06 · Charges R, L, C</a></li>
+        <li><a href="#neutre">07 · Neutre et déséquilibre</a></li>
+        <li><a href="#formulaire">08 · Formulaire</a></li>
+        <li><a href="#calculateur" class="sub">Calculateur</a></li>
+        <li><a href="#erreurs">09 · Erreurs fréquentes</a></li>
+      </ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">
+          <img src="assets/img/favicon.svg" alt="" width="30" height="30">
+          <strong>Puissances en triphasé</strong>
+        </div>
+        <p>Site de révision du TP d'électricité 2<sup>e</sup> année. Les valeurs sont celles du banc ; elles varient de quelques pour cent d'une table à l'autre.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <a href="cours.html">Cours</a>
+        <a href="tp.html">TP corrigé</a>
+        <a href="questions.html">Questions flash</a>
+      </div>
+      <div>
+        <h3>Sources</h3>
+        <a href="assets/docs/TP_Puiss_tri.pdf">Le sujet (PDF)</a>
+        <a href="tp.html#sources">Photos et relevés</a>
+        <a href="tp.html#fiche">Fiche de révision</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>TP Puissances en triphasé · X. Galtier et J. Pigeron · 17/03/2020</span>
+      <span>Relevés du groupe · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=3" defer></script>
+</body>
+</html>

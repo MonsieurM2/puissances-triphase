@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-label="Charge montée en triangle entre les trois phases" font-family="'IBM Plex Mono', ui-monospace, monospace">
+<rect width="760" height="470" fill="#F7F4ED"/>
+<circle cx="130" cy="350" r="5" fill="#15201E"/>
+<text x="112" y="358" font-size="16" fill="#15201E" text-anchor="start" font-weight="700" font-family="'IBM Plex Sans', system-ui, sans-serif">R</text>
+<circle cx="380" cy="90" r="5" fill="#15201E"/>
+<text x="380" y="72" font-size="16" fill="#15201E" text-anchor="middle" font-weight="700" font-family="'IBM Plex Sans', system-ui, sans-serif">S</text>
+<circle cx="630" cy="350" r="5" fill="#15201E"/>
+<text x="648" y="358" font-size="16" fill="#15201E" text-anchor="start" font-weight="700" font-family="'IBM Plex Sans', system-ui, sans-serif">T</text>
+<line x1="130" y1="350" x2="380" y2="90" stroke="#15201E" stroke-width="2" stroke-linecap="round"/>
+<line x1="380" y1="90" x2="630" y2="350" stroke="#15201E" stroke-width="2" stroke-linecap="round"/>
+<line x1="630" y1="350" x2="130" y2="350" stroke="#15201E" stroke-width="2" stroke-linecap="round"/>
+<g transform="translate(255.0 220.0) rotate(-46.12330271407543)"><rect x="-22" y="-8" width="44" height="16" fill="#F7F4ED" stroke="#15201E" stroke-width="1.8"/></g><text x="273.0" y="198.0" font-size="11.5" fill="#69746E" text-anchor="middle" font-weight="400">R1</text>
+<g transform="translate(505.0 220.0) rotate(46.12330271407543)"><rect x="-22" y="-8" width="44" height="16" fill="#F7F4ED" stroke="#15201E" stroke-width="1.8"/></g><text x="499.0" y="252.0" font-size="11.5" fill="#69746E" text-anchor="middle" font-weight="400">R2</text>
+<g transform="translate(380.0 350.0) rotate(180.0)"><rect x="-22" y="-8" width="44" height="16" fill="#F7F4ED" stroke="#15201E" stroke-width="1.8"/></g><text x="374.0" y="382.0" font-size="11.5" fill="#69746E" text-anchor="middle" font-weight="400">R3</text>
+<text x="380" y="258" font-size="11" fill="#69746E" text-anchor="middle" font-weight="400">aucun neutre :</text>
+<text x="380" y="276" font-size="11" fill="#69746E" text-anchor="middle" font-weight="400">chaque résistance voit U</text>
+<text x="130" y="440" font-size="11" fill="#69746E" text-anchor="start" font-weight="400">Montage triangle : les trois résistances forment une boucle fermée R-S-T.</text>
+</svg>

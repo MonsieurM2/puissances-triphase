@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le TP corrigé — Puissances en triphasé</title>
+<meta name="description" content="Corrigé complet du TP Puissances en triphasé : manipulations, relevés, calculs de P, Q, φ, R, C et L, construction du point neutre N′, avec photos et schémas.">
+<meta name="theme-color" content="#101917">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
+</head>
+<body class="page page--tp">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="index.html" aria-label="Puissances en triphasé, accueil">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#15201E"/>
+        <path d="M14 46 L32 14 L50 46 Z" fill="none" stroke="#B44A22" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M24 40 L40 40" stroke="#F7F4ED" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__txt"><strong>Puissances</strong><span>en triphasé</span></span>
+    </a>
+    <button class="navbtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="cours.html">Cours</a>
+      <a href="tp.html" aria-current="page">TP corrigé</a>
+      <a href="questions.html">S'entraîner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="pagehead">
+    <div class="wrap pagehead__in">
+      <p class="eyebrow">Corrigé</p>
+      <h1>TP Puissances en triphasé.</h1>
+      <p class="lede">Chaque question du sujet, la manipulation à faire, les valeurs relevées sur le banc et le calcul détaillé. Les schémas expliquent le montage ; les photos montrent les appareils et les afficheurs.</p>
+      <div class="pagehead__meta">
+        <span class="pill">Source 400 V · 10 A</span>
+        <span class="pill">Charge étoile</span>
+        <span class="pill">2 wattmètres</span>
+        <span class="pill pill--accent">220 V en partie 3</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap doc">
+    <div class="doc__main">
+
+      <section class="part" id="avant">
+        <div class="part__head">
+          <span class="part__num">00</span>
+          <div>
+            <h2>Avant de commencer</h2>
+            <p class="part__lede">Le sujet, le matériel, la sécurité et la convention de mesure. Trois minutes de lecture qui évitent la plupart des erreurs de calcul.</p>
+          </div>
+        </div>
+
+        <p>Le TP se déroule en quatre temps : une charge résistive seule (2.1), la même charge avec des condensateurs (2.2), avec des inductances (2.3), puis une charge déséquilibrée en 220 V (3). Les parties 2.1 à 2.3 utilisent la source fixe 400 V ; la partie 3 utilise le réseau variable réglé à 220 V entre phases.</p>
+
+        <div class="grid2">
+          <div class="callout callout--key">
+            <span class="callout__label">Matériel</span>
+            <p>Une source triphasée 400 V / 10 A, une table 230/400 V avec une charge résistive à six commutateurs (5/10/15/20/25/25 %), un banc de condensateurs triphasé variable, un banc d'inductances variable, deux wattmètres PX 120, une pince ampèremétrique et le réseau variable 220 V.</p>
+          </div>
+          <div class="callout callout--warn">
+            <span class="callout__label">Sécurité</span>
+            <p>Couper la source avant de câbler. Vérifier le calibre 400 V et le courant maximal de 10 A. Faire vérifier le montage par le professeur avant toute mise sous tension. Ne jamais toucher les bornes pendant la mesure : les tensions sont dangereuses.</p>
+          </div>
+        </div>
+
+        <figure class="photo">
+          <img src="assets/img/bench-3.jpg" width="1200" height="900" alt="Le banc de mesure : réseau variable, banc de condensateurs, deux wattmètres et pince ampèremétrique." loading="lazy">
+          <figcaption><b>Le banc</b><span>Les deux wattmètres, le réseau variable et le banc de condensateurs. La pince sert à vérifier les courants de ligne.</span></figcaption>
+        </figure>
+
+        <h3>La convention de mesure de ce corrigé</h3>
+        <p>Pour toutes les parties, <strong>W1 est le wattmètre de la phase T</strong> (circuit tension entre T et S) et <strong>W2 celui de la phase R</strong> (circuit tension entre R et S). C'est la convention du sujet : elle donne <span class="f">P₁ = U I cos(30° − φ)</span> et <span class="f">P₂ = U I cos(30° + φ)</span>. La charge est en étoile et le neutre du réseau n'est pas utilisé.</p>
+        <figure class="figure">
+          <img src="assets/img/fig-2w.svg" width="940" height="540" alt="Schéma du montage des deux wattmètres sur une charge en étoile, avec W2 sur la phase R et W1 sur la phase T.">
+          <figcaption><b>Figure A</b><span>Montage de référence. Les deux circuits tension aboutissent sur la phase S ; les circuits courant sont en série avec R et T.</span></figcaption>
+        </figure>
+
+        <h3>Deux séries de valeurs pour 2.1</h3>
+        <p>La feuille de calcul du groupe donne <span class="f">U = 406,2 V</span> et <span class="f">I = 3,22 A</span>. Une photo prise au même moment affiche 409,5 V et 3,30 A. L'écart de 0,8 % est normal : réseau, précision des appareils, échauffement des résistances. Les calculs ci-dessous utilisent la feuille, et les photos sont données comme contrôle.</p>
+      </section>
+
+      <section class="part" id="partie-2-1">
+        <div class="part__head">
+          <span class="part__num">2.1</span>
+          <div>
+            <h2>Mesure sur charge résistive</h2>
+            <p class="part__lede">Objectif : vérifier que <span class="f">P = P₁ + P₂</span> sur une charge équilibrée purement résistive, puis en déduire la valeur de R.</p>
+          </div>
+        </div>
+
+        <h3>Manipulation</h3>
+        <ol class="steps">
+          <li>Couper la source. Régler la charge résistive 230/400 V sur 50 % (la somme des six commutateurs doit faire 50 %).</li>
+          <li>Câbler la charge en étoile, sans relier le neutre au réseau.</li>
+          <li>Placer le circuit courant de W1 en série avec la phase T, son circuit tension entre T et S. Placer W2 en série avec R, son circuit tension entre R et S.</li>
+          <li>Faire vérifier le montage, puis mettre sous tension. Lire U et I, puis P₁ et P₂. Couper avant de modifier le câblage.</li>
+        </ol>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q1</span> Câbler le schéma et le faire vérifier.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>Le schéma est celui de la figure A : une étoile de trois résistances, deux wattmètres, aucun neutre. Chaque circuit courant est en série avec sa phase ; les deux circuits tension se rejoignent sur S. Le neutre de la source reste libre : la charge est équilibrée, il ne porterait aucun courant.</p>
+            <p>Le point délicat est le sens du circuit courant. Sur le PX 120, le courant doit entrer par la borne prévue ; sinon l'affichage est négatif. Un signe négatif n'est pas une panne, mais il faut le comprendre avant de conclure.</p>
+            <figure class="figure">
+              <img src="assets/img/fig-2w.svg" width="940" height="540" alt="Rappel du montage des deux wattmètres sur une charge en étoile.">
+              <figcaption><b>Figure 2.1</b><span>Le montage à reproduire : W1 en série avec T, W2 en série avec R, les deux tensions entre leur phase et S.</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q2</span> Noter la tension composée et le courant de ligne.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <div class="readings">
+              <div><span>Tension composée</span><strong>406,2 <em>V</em></strong></div>
+              <div><span>Tension simple</span><strong>234,5 <em>V</em></strong></div>
+              <div><span>Courant de ligne</span><strong>3,22 <em>A</em></strong></div>
+              <div><span>Pince (contrôle)</span><strong>3,26 <em>A</em></strong></div>
+            </div>
+            <p>La tension simple se déduit de la composée : <span class="f">V = U/√3 = 406,2/√3 = 234,5 V</span>. La pince confirme le courant affiché par les wattmètres à 1 % près.</p>
+            <p>Sur l'autre relevé photographié, les appareils affichent 409,5 V et 3,30 A. C'est la même manipulation, à quelques instants d'intervalle.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q3</span> Mesurer la puissance active absorbée par la charge.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <div class="readings">
+              <div><span>W1 · phase T</span><strong>1 115 <em>W</em></strong></div>
+              <div><span>W2 · phase R</span><strong>1 123 <em>W</em></strong></div>
+              <div><span>P = P₁ + P₂</span><strong>2 238 <em>W</em></strong></div>
+              <div><span>Écart P₁/P₂</span><strong>0,7 <em>%</em></strong></div>
+            </div>
+            <p>Les deux lectures sont presque égales : c'est normal pour une charge résistive équilibrée. La puissance active totale est la somme des deux, soit <strong>2 238 W</strong>.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q4</span> Justifier la valeur trouvée et l'égalité P₁ = P₂.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>Avec trois résistances identiques, les trois courants sont égaux et en phase avec les tensions simples : <span class="f">φ = 0</span>. Les deux wattmètres voient la tension composée U et le courant de ligne I, avec le même angle de 30° :</p>
+            <div class="fblock">P₁ = U · I · cos(30° − 0) = U · I · cos 30° = 1 133 W
+P₂ = U · I · cos(30° + 0) = U · I · cos 30° = 1 133 W
+P  = P₁ + P₂ = 2 · U · I · cos 30° = √3 · U · I = 2 266 W</div>
+            <p>Les valeurs mesurées (1 115 W, 1 123 W, 2 238 W) sont à 1 % de ce calcul. L'écart vient de la précision des wattmètres, de la tolérance des résistances et de leur échauffement.</p>
+            <p><strong>Pourquoi P₁ = P₂ ?</strong> Parce que les deux angles sont opposés : 30° − φ et 30° + φ. Pour φ = 0, ils sont égaux. L'égalité ne signifie pas que chaque wattmètre mesure une phase : chacun mesure <span class="f">U·I·cos 30°</span>, soit la moitié de P. Aucun des deux ne lit la puissance d'une seule résistance.</p>
+            <div class="callout callout--key">
+              <span class="callout__label">Le test à retenir</span>
+              <p>Si P₁ = P₂ et que la charge est équilibrée, alors Q = √3(P₁ − P₂) = 0 : la charge est résistive. C'est le moyen le plus rapide de vérifier un relevé.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q5</span> Calculer la valeur des résistances R.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>Chaque résistance est soumise à la tension simple <span class="f">V = 234,5 V</span> et parcourue par le courant de ligne <span class="f">I = 3,22 A</span>. Trois chemins donnent le même ordre de grandeur :</p>
+            <div class="fblock">R = V / I = 234,5 / 3,22 = 72,8 Ω
+R = P / (3 · I²) = 2 238 / (3 × 3,22²) = 71,9 Ω
+R = 3 · V² / P = 3 × 234,5² / 2 238 = 73,7 Ω</div>
+            <p>On retient <strong>R ≈ 72 Ω</strong>. La dispersion de 1 à 2 % est normale : les trois résistances ne sont pas parfaitement identiques et leur valeur augmente avec la température.</p>
+            <p>Avec l'autre relevé (409,5 V, 3,30 A, 2 339 W), on trouve 71,6 Ω : la même valeur nominale.</p>
+          </div>
+        </article>
+
+        <div class="grid2">
+          <figure class="photo">
+            <img src="assets/img/measure-2-1.jpg" width="1200" height="900" alt="Deux wattmètres affichant 1 158 W et 1 181 W pour la charge résistive." loading="lazy">
+            <figcaption><b>Autre relevé</b><span>W2 = 1 158 W, W1 = 1 181 W ; U ≈ 409,5 V, I ≈ 3,30 A. Les deux lectures sont presque égales.</span></figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/img/clamp-2-1.jpg" width="900" height="1200" alt="Pince ampèremétrique sur une phase, affichant 3,26 A." loading="lazy">
+            <figcaption><b>Contrôle</b><span>La pince lit 3,26 A sur la phase, contre 3,30 A sur le wattmètre : l'écart est négligeable.</span></figcaption>
+          </figure>
+        </div>
+
+        <figure class="photo photo--narrow">
+          <img src="assets/img/sheet-2-1.jpg" width="900" height="1200" alt="Feuille de calcul manuscrite du groupe pour la partie 2.1, avec U, I, P1, P2 et R." loading="lazy">
+          <figcaption><b>La feuille</b><span>U = 406,2 V · I = 3,22 A · P₁ = 1 115 W · P₂ = 1 123 W · P = 2 238 W · R = 72 Ω.</span></figcaption>
+        </figure>
+
+        <div class="callout">
+          <span class="callout__label">Bilan 2.1</span>
+          <p>La charge résistive ne consomme que de la puissance active. Les deux wattmètres lisent la même valeur, et leur somme donne P. La résistance d'une phase vaut 72 Ω.</p>
+        </div>
+      </section>
+
+      <section class="part" id="partie-2-2">
+        <div class="part__head">
+          <span class="part__num">2.2</span>
+          <div>
+            <h2>Mesure sur charge résistive et capacitive</h2>
+            <p class="part__lede">Objectif : ajouter le banc de condensateurs en parallèle et suivre l'évolution de P, Q, φ et C sur trois réglages.</p>
+          </div>
+        </div>
+
+        <p>La charge résistive reste réglée à 50 %. Le banc de condensateurs triphasé variable est ajouté en parallèle, en étoile, sur les mêmes phases. On relève à 25 %, 50 % et 75 %.</p>
+
+        <div class="grid2">
+          <figure class="photo">
+            <img src="assets/img/resistive-load.jpg" width="1300" height="975" alt="Table de charges : le module résistif à six commutateurs et le module capacitif." loading="lazy">
+            <figcaption><b>La table</b><span>À gauche, la charge résistive 230/400 V et ses six commutateurs ; à droite, la charge capacitive.</span></figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/img/cap-bank.jpg" width="1300" height="975" alt="Banc de condensateurs triphasé variable avec ses six commutateurs de réglage." loading="lazy">
+            <figcaption><b>Les condensateurs</b><span>Le banc de condensateurs variable, réglé ici sur 75 %.</span></figcaption>
+          </figure>
+        </div>
+
+        <h3>Manipulation</h3>
+        <ol class="steps">
+          <li>Laisser la charge résistive à 50 % et couper la source.</li>
+          <li>Ajouter le banc de condensateurs en parallèle sur les trois phases, en étoile. Régler les trois voies sur 25 %.</li>
+          <li>Mettre sous tension, relever U, I, P₁ et P₂. Couper, puis passer à 50 %, et recommencer.</li>
+          <li>Faire de même à 75 %. Vérifier que le courant de ligne reste sous 10 A.</li>
+        </ol>
+
+        <figure class="figure">
+          <img src="assets/img/fig-rc.svg" width="820" height="520" alt="Charge R en parallèle avec C sur chaque phase, montée en étoile.">
+          <figcaption><b>Figure 2.2</b><span>Le banc de condensateurs est en parallèle sur chaque résistance, en étoile. La charge reste équilibrée.</span></figcaption>
+        </figure>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q1</span> Si les charges résistive et capacitive sont équilibrées, faut-il relier les neutres ?</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p><strong>Non.</strong> Les deux charges sont équilibrées : chaque étoile a un courant de neutre nul et son point neutre reste au potentiel du réseau. Relier les deux neutres ne changerait ni les tensions, ni les courants, ni les puissances. Le neutre de la source n'est pas utilisé.</p>
+            <p>Le neutre deviendrait nécessaire si l'une des deux étoiles était déséquilibrée, pour garder <span class="f">V = U/√3</span> sur chaque branche.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q2</span> Déterminer P, Q et φ pour les trois réglages : 25 %, 50 % et 75 %.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>À chaque réglage, on calcule <span class="f">P = P₁ + P₂</span>, <span class="f">Q = √3(P₁ − P₂)</span> puis <span class="f">φ = arctan(Q/P)</span>. Exemple détaillé à 50 % :</p>
+            <div class="fblock">P = 505,7 + 1 858 = 2 364 W
+Q = √3 × (505,7 − 1 858) = −2 342 var
+S = √3 × 409,2 × 4,715 = 3 342 VA
+cos φ = P / S = 2 364 / 3 342 = 0,707
+φ = arctan(−2 342 / 2 364) = −44,7°</div>
+            <div class="tablewrap">
+              <table>
+                <caption>Tableau du 2.2 — relevés et résultats</caption>
+                <thead><tr><th scope="col">Réglage</th><th scope="col">U (V)</th><th scope="col">I (A)</th><th scope="col">P₁ (W)</th><th scope="col">P₂ (W)</th><th scope="col">P (W)</th><th scope="col">Q (var)</th><th scope="col">φ (°)</th><th scope="col">C (µF)</th></tr></thead>
+                <tbody>
+                  <tr><td>25 %</td><td>409,2</td><td>3,71</td><td>843,8</td><td>1 509,0</td><td>2 353</td><td>−1 152</td><td>−26,1</td><td>21,9</td></tr>
+                  <tr><td>50 %</td><td>409,2</td><td>4,72</td><td>505,7</td><td>1 858,0</td><td>2 364</td><td>−2 342</td><td>−44,7</td><td>44,5</td></tr>
+                  <tr><td>75 %</td><td>409,2</td><td>6,01</td><td>176,2</td><td>2 203,0</td><td>2 379</td><td>−3 511</td><td>−55,9</td><td>66,7</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">cos φ vaut 0,895 à 25 %, 0,707 à 50 % et 0,559 à 75 %. Le signe de Q est négatif : la charge est capacitive. P augmente très légèrement (2 353 → 2 379 W), parce que les résistances chauffent ; elle reste globalement constante.</p>
+            <p><strong>Lecture physique :</strong> les condensateurs n'ajoutent aucune puissance active. Ils ajoutent un courant réactif, ce qui augmente I et fait basculer φ vers les valeurs négatives. À 75 %, le courant atteint 6 A, presque le double du courant de la charge seule (3,3 A).</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q3</span> Calculer les trois valeurs de la capacité C.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>Le banc est en étoile : chaque condensateur voit la tension simple <span class="f">V = 409,2/√3 = 236,3 V</span>. Pour une branche capacitive, <span class="f">Q = −3 V² C ω</span>, donc :</p>
+            <div class="fblock">C = |Q| / (3 · V² · ω)        ω = 2π × 50 = 314,16 rad/s
+C₂₅ = 1 152 / (3 × 236,3² × 314,16) = 21,9 µF
+C₅₀ = 2 342 / (3 × 236,3² × 314,16) = 44,5 µF
+C₇₅ = 3 511 / (3 × 236,3² × 314,16) = 66,7 µF</div>
+            <p>Les trois valeurs sont proportionnelles au réglage : 21,9 ; 44,5 = 2 × 22,3 ; 66,7 = 3 × 22,2. Le banc est donc bien linéaire : 25 % de plus ajoute environ 22 µF par phase.</p>
+            <div class="callout callout--warn">
+              <span class="callout__label">Piège</span>
+              <p>Utilisez <span class="f">V = 236,3 V</span>, pas <span class="f">U = 409,2 V</span>. Avec U, vous obtiendriez une capacité trois fois trop petite. Dans un montage triangle, en revanche, chaque condensateur voit U : la formule changerait.</p>
+            </div>
+          </div>
+        </article>
+
+        <h3>Les trois réglages en photo</h3>
+        <div class="gallery">
+          <figure class="photo">
+            <img src="assets/img/measure-2-2-25.jpg" width="1000" height="750" alt="Wattmètres au réglage 25 pour cent : 843,8 W et 1 509 W." loading="lazy">
+            <figcaption><b>25 %</b><span>P₁ = 843,8 W · P₂ = 1 509 W · I = 3,71 A.</span></figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/img/measure-2-2-50.jpg" width="750" height="1000" alt="Wattmètres au réglage 50 pour cent : 505,7 W et 1 858 W." loading="lazy">
+            <figcaption><b>50 %</b><span>P₁ = 505,7 W · P₂ = 1 858 W · I = 4,72 A.</span></figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/img/measure-2-2-75.jpg" width="750" height="1000" alt="Wattmètres au réglage 75 pour cent : 176,2 W et 2 203 W." loading="lazy">
+            <figcaption><b>75 %</b><span>P₁ = 176,2 W · P₂ = 2 203 W · I = 6,01 A.</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="callout">
+          <span class="callout__label">Bilan 2.2</span>
+          <p>P reste autour de 2,36 kW : les condensateurs ne consomment pas d'énergie active. Q devient négatif et le courant augmente. La charge était déjà à cos φ = 1 : tout condensateur la surcompense.</p>
+        </div>
+      </section>
+
+      <section class="part" id="partie-2-3">
+        <div class="part__head">
+          <span class="part__num">2.3</span>
+          <div>
+            <h2>Mesure sur charge résistive et inductive</h2>
+            <p class="part__lede">Objectif : remplacer les condensateurs par les inductances et retrouver les mêmes courants, pour comparer deux déphasages opposés.</p>
+          </div>
+        </div>
+
+        <p>On retire le banc de condensateurs et on ajoute le banc d'inductances triphasé variable, en parallèle sur la charge résistive restée à 50 %. On démarre avec l'inductance maximale, puis on règle pour retrouver les courants du 2.2 : 3,70 A, 4,71 A et 5,99 A.</p>
+
+        <figure class="figure">
+          <img src="assets/img/fig-rl.svg" width="820" height="520" alt="Charge R en parallèle avec L sur chaque phase, montée en étoile.">
+          <figcaption><b>Figure 2.3</b><span>Même montage que le 2.2, avec l'inductance variable à la place du condensateur.</span></figcaption>
+        </figure>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q1</span> Faut-il relier les neutres des deux charges ?</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p><strong>Non.</strong> La charge résistive et la charge inductive sont toutes les deux équilibrées : les trois branches sont identiques et les trois courants forment un système équilibré. Le neutre ne porte aucun courant. On garde le montage à trois fils, sans neutre.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q2</span> Déterminer P, Q et φ pour les trois réglages, aux mêmes courants qu'en 2.2.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>Exemple détaillé au premier réglage :</p>
+            <div class="fblock">P = 1 544 + 886,2 = 2 430 W
+Q = √3 × (1 544 − 886,2) = +1 139 var
+S = √3 × 409,4 × 3,755 = 2 663 VA
+cos φ = P / S = 2 430 / 2 663 = 0,913
+φ = arctan(1 139 / 2 430) = 25,1°</div>
+            <div class="tablewrap">
+              <table>
+                <caption>Tableau du 2.3 — relevés et résultats</caption>
+                <thead><tr><th scope="col">Réglage</th><th scope="col">U (V)</th><th scope="col">I (A)</th><th scope="col">P₁ (W)</th><th scope="col">P₂ (W)</th><th scope="col">P (W)</th><th scope="col">Q (var)</th><th scope="col">φ (°)</th><th scope="col">L (H)</th></tr></thead>
+                <tbody>
+                  <tr><td>I ≈ 3,70 A</td><td>409,4</td><td>3,76</td><td>1 544</td><td>886,2</td><td>2 430</td><td>+1 139</td><td>25,1</td><td>0,47</td></tr>
+                  <tr><td>I ≈ 4,71 A</td><td>408,8</td><td>4,73</td><td>1 918</td><td>593,1</td><td>2 511</td><td>+2 295</td><td>42,4</td><td>0,23</td></tr>
+                  <tr><td>I ≈ 5,99 A</td><td>409,6</td><td>5,95</td><td>2 299</td><td>326,0</td><td>2 625</td><td>+3 417</td><td>52,5</td><td>0,16</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">cos φ vaut 0,913, 0,751 et 0,622. Q est positif : la charge est inductive. P augmente de 2,43 à 2,63 kW, car l'inductance a une résistance série et le courant croît.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q3</span> Calculer les trois valeurs de l'inductance L.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>Le banc est en étoile et chaque inductance voit la tension simple. Pour une branche inductive, <span class="f">Q = 3 V² / (Lω)</span>, donc :</p>
+            <div class="fblock">L = 3 · V² / (Q · ω)
+L₁ = 3 × 236,4² / (1 139 × 314,16) = 0,468 H
+L₂ = 3 × 236,0² / (2 295 × 314,16) = 0,232 H
+L₃ = 3 × 236,5² / (3 417 × 314,16) = 0,156 H</div>
+            <p>Soit <strong>L ≈ 0,47 H ; 0,23 H ; 0,16 H</strong>. La valeur baisse quand le courant augmente : l'inductance variable sature. C'est pour cela que le sujet demande de démarrer au maximum, puis de réduire le réglage pour atteindre les courants voulus.</p>
+          </div>
+        </article>
+
+        <div class="gallery">
+          <figure class="photo">
+            <img src="assets/img/measure-2-3-low.jpg" width="750" height="1000" alt="Wattmètres à 3,70 A : 1 544 W et 886 W." loading="lazy">
+            <figcaption><b>I ≈ 3,70 A</b><span>P₁ = 1 544 W · P₂ = 886 W.</span></figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/img/measure-2-3-mid.jpg" width="750" height="1000" alt="Wattmètres à 4,71 A : 1 918 W et 593 W." loading="lazy">
+            <figcaption><b>I ≈ 4,71 A</b><span>P₁ = 1 918 W · P₂ = 593 W.</span></figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/img/measure-2-3-high.jpg" width="750" height="1000" alt="Wattmètres à 5,99 A : 2 299 W et 326 W." loading="lazy">
+            <figcaption><b>I ≈ 5,99 A</b><span>P₁ = 2 299 W · P₂ = 326 W.</span></figcaption>
+          </figure>
+        </div>
+
+        <h3>2.2 et 2.3 côte à côte</h3>
+        <div class="tablewrap">
+          <table>
+            <caption>Mêmes courants, déphasages opposés</caption>
+            <thead><tr><th scope="col">Courant</th><th scope="col">Q capacitif (2.2)</th><th scope="col">φ capacitif</th><th scope="col">Q inductif (2.3)</th><th scope="col">φ inductif</th></tr></thead>
+            <tbody>
+              <tr><td>≈ 3,7 A</td><td>−1 152 var</td><td>−26,1°</td><td>+1 139 var</td><td>+25,1°</td></tr>
+              <tr><td>≈ 4,7 A</td><td>−2 342 var</td><td>−44,7°</td><td>+2 295 var</td><td>+42,4°</td></tr>
+              <tr><td>≈ 6,0 A</td><td>−3 511 var</td><td>−55,9°</td><td>+3 417 var</td><td>+52,5°</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">À courant égal, la puissance active est presque la même, mais le signe de Q s'inverse. C'est la signature de deux charges réactives opposées.</p>
+
+        <div class="callout">
+          <span class="callout__label">Bilan 2.3</span>
+          <p>L'inductance absorbe de la puissance réactive : Q &gt; 0 et P₁ &gt; P₂. Le condensateur en fournit : Q &lt; 0 et P₁ &lt; P₂. Dans les deux cas, <span class="f">P = P₁ + P₂</span> reste vrai.</p>
+        </div>
+      </section>
+
+      <section class="part" id="partie-3">
+        <div class="part__head">
+          <span class="part__num">3</span>
+          <div>
+            <h2>Mesure sur charge déséquilibrée</h2>
+            <p class="part__lede">Objectif : comprendre le rôle du neutre quand les trois phases ne voient plus la même impédance. On passe au réseau variable 220 V entre phases.</p>
+          </div>
+        </div>
+
+        <p>Le réseau variable est réglé à <strong>220 V entre phases</strong>, soit <span class="f">V = 127 V</span> entre phase et neutre. La charge résistive vaut toujours <span class="f">R = 72 Ω</span> par phase. Le banc de condensateurs est à 75 %, soit <span class="f">C = 66,7 µF</span> par phase, mais le condensateur de la phase S est débranché : les branches R et T gardent R ∥ C, la branche S n'a que R.</p>
+        <p>Les deux étoiles ont leurs neutres reliés en un point <span class="f">N′</span>. Ce point n'est pas relié au neutre du réseau : le système reste à trois fils.</p>
+
+        <div class="readings">
+          <div><span>Réseau</span><strong>220 <em>V</em></strong></div>
+          <div><span>Tension simple</span><strong>127 <em>V</em></strong></div>
+          <div><span>Résistance</span><strong>72 <em>Ω</em></strong></div>
+          <div><span>Capacité</span><strong>66,7 <em>µF</em></strong></div>
+        </div>
+
+        <h3 id="partie-3-1">A · Les deux neutres sont reliés</h3>
+        <figure class="figure">
+          <img src="assets/img/fig-q3a.svg" width="900" height="510" alt="Deux étoiles, résistive et capacitive, dont les neutres sont reliés en N' ; le condensateur de la phase S est débranché.">
+          <figcaption><b>Figure B</b><span>Configuration A. Les neutres des deux charges sont reliés en N′ ; le neutre du réseau n'est pas utilisé.</span></figcaption>
+        </figure>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q1</span> Faut-il ici relier les neutres des deux charges pour être dans la configuration ci-contre ?</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p><strong>Oui.</strong> Le schéma réunit les deux neutres en un seul point N′. C'est ce fil qui permet aux deux étoiles de partager le même potentiel de référence et de laisser circuler le courant de déséquilibre entre elles.</p>
+            <p>Ce point N′ reste flottant : il n'est pas relié au neutre du réseau. La charge capacitive est déséquilibrée puisque le condensateur de S est débranché. Sans le lien, les deux étoiles auraient chacune leur point neutre flottant et la répartition des tensions serait différente. C'est justement l'objet de la partie B.</p>
+            <p><strong>Attention :</strong> « relier les neutres » ne veut pas dire « mettre le neutre à la terre » ni « relier au neutre du réseau ». Ici, le neutre du réseau n'est pas utilisé.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q2</span> Noter le courant de ligne avant de déconnecter le condensateur sur la phase S.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>Avant la déconnexion, les trois branches sont identiques : R ∥ C sur chaque phase. L'impédance d'une branche vaut :</p>
+            <div class="fblock">Y = 1/R + jCω = 1/72 + j(66,7·10⁻⁶ × 314,16)
+Z = 1/|Y| = 39,8 Ω        I = V / Z = 127 / 39,8 = 3,2 A</div>
+            <p>Le courant de ligne est donc d'environ <strong>3,2 A</strong> sur les trois phases. C'est la valeur à vérifier à la pince avant de débrancher C<sub>S</sub>. Après la déconnexion, les courants ne sont plus égaux : 3,67 A et 2,22 A sur les deux lignes mesurées.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q3</span> Noter les valeurs de I₁, I₂, P₁ et P₂.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <div class="readings">
+              <div><span>I₁ · ligne R</span><strong>3,67 <em>A</em></strong></div>
+              <div><span>I₂ · ligne S</span><strong>2,22 <em>A</em></strong></div>
+              <div><span>P₁ · W1</span><strong>299,6 <em>W</em></strong></div>
+              <div><span>P₂ · W2</span><strong>457,5 <em>W</em></strong></div>
+            </div>
+            <p>La somme vaut <span class="f">P₁ + P₂ = 757,1 W</span>. Les deux puissances sont très différentes : la répartition n'est plus symétrique. Le courant de la ligne T (non affiché ici) complète le système.</p>
+            <figure class="photo photo--narrow">
+              <img src="assets/img/measure-3-neutral.jpg" width="750" height="1000" alt="Wattmètres en configuration A : 299,6 W et 457,5 W, courants 3,67 A et 2,22 A." loading="lazy">
+              <figcaption><b>Photo A</b><span>W1 = 299,6 W à 3,67 A ; W2 = 457,5 W à 2,22 A. Les neutres sont reliés.</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q4</span> Calculer, à partir des résultats de la question 2, les tensions simples V<sub>RN′</sub> et V<sub>SN′</sub>.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>Les résultats du 2.1 et du 2.2 donnent <span class="f">R = 72 Ω</span> et <span class="f">C = 66,7 µF</span>. La branche R contient R ∥ C ; la branche S ne contient que R. On connaît donc l'impédance de chaque branche :</p>
+            <div class="fblock">Z<sub>R∥C</sub> = 1 / |1/R + jCω| = 39,8 Ω
+V<sub>RN′</sub> = Z<sub>R∥C</sub> × I₁ = 39,8 × 3,67 = 146 V
+V<sub>SN′</sub> = R × I₂ = 72 × 2,22 = 160 V</div>
+            <p>On ne peut pas écrire <span class="f">V<sub>RN′</sub> = R × I₁</span> : I₁ est le courant total de la branche R ∥ C, pas le courant de la résistance seule. C'est l'impédance de la branche complète qui intervient.</p>
+            <p>Avec R = 72 Ω et C = 66,7 µF, le calcul exact du point neutre donne 145 V et 162 V. Les valeurs lues (146 V et 160 V) sont à 1–2 % : l'écart vient de la tolérance de R et de C.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q5</span> En déduire la construction de N′ dans le diagramme des tensions simples.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>On trace le triangle équilatéral R-S-T avec <span class="f">U = 220 V</span> de côté (ou à l'échelle choisie). Le point N est au centre. N′ est à la distance <span class="f">V<sub>RN′</sub> = 146 V</span> de R et <span class="f">V<sub>SN′</sub> = 160 V</span> de S : c'est l'intersection de deux cercles.</p>
+            <ol>
+              <li>Tracer un cercle de centre R et de rayon 146 V (à l'échelle du diagramme).</li>
+              <li>Tracer un cercle de centre S et de rayon 160 V.</li>
+              <li>Garder l'intersection située à l'intérieur du triangle R-S-T. L'autre intersection correspond à une solution non physique.</li>
+              <li>Placer N′ et tracer les trois vecteurs N′R, N′S et N′T.</li>
+            </ol>
+            <p>Avec les valeurs lues (146 V et 160 V), on lit V<sub>TN′</sub> ≈ 85 V et N′N ≈ 44 V. Le tracé exact, avec 145 V et 162 V, donne 84 V et 45 V : l'écart est négligeable.</p>
+            <figure class="photo photo--narrow">
+              <img src="assets/img/sheet-3a.jpg" width="750" height="1000" alt="Feuille de calcul du groupe avec la construction du point N' sur papier millimétré." loading="lazy">
+              <figcaption><b>La feuille</b><span>La construction du groupe sur papier millimétré. Les valeurs écrites sont V<sub>RN′</sub> = 146 V, V<sub>SN′</sub> = 158 V et V<sub>TN′</sub> = 86 V.</span></figcaption>
+            </figure>
+            <figure class="figure">
+              <img src="assets/img/fig-neutral.svg" width="940" height="710" alt="Construction de N' à l'intersection des cercles de rayons 145 V et 162 V autour des sommets R et S.">
+              <figcaption><b>Figure C</b><span>Construction de N′. Le tracé exact donne V<sub>RN′</sub> = 145 V, V<sub>SN′</sub> = 162 V et V<sub>TN′</sub> = 84 V. N′ est à 45 V du neutre N.</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q6</span> Déterminer graphiquement V<sub>TN′</sub> et en déduire I₃.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>Sur le tracé, la distance <span class="f">TN′</span> mesure environ <strong>84 V</strong>. La branche T contient elle aussi R ∥ C (le condensateur de T est resté en service) :</p>
+            <div class="fblock">I₃ = V<sub>TN′</sub> / Z<sub>R∥C</sub> = 84 / 39,8 = 2,11 A</div>
+            <p>On trouve <strong>I₃ ≈ 2,1 A</strong>. La tension de la phase T est la plus faible des trois : c'est la phase qui se trouve du côté opposé au déplacement de N′.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q7</span> Vérifier graphiquement que I₁ + I₂ + I₃ = 0.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>On trace I₁ en avance de 56,5° sur V<sub>RN′</sub> (branche R ∥ C), I₂ en phase avec V<sub>SN′</sub> (branche R seule), puis I₃ en avance de 56,5° sur V<sub>TN′</sub> (branche R ∥ C). La somme vectorielle se referme :</p>
+            <div class="readings">
+              <div><span>I₁</span><strong>3,67 <em>A</em></strong></div>
+              <div><span>I₂</span><strong>2,22 <em>A</em></strong></div>
+              <div><span>I₃</span><strong>2,1 <em>A</em></strong></div>
+              <div><span>Somme</span><strong>0 <em>A</em></strong></div>
+            </div>
+            <figure class="figure">
+              <img src="assets/img/fig-currents.svg" width="560" height="470" alt="Polygone des courants I1, I2 et I3 qui se referme sur le point de départ.">
+              <figcaption><b>Figure D</b><span>I₁ + I₂ + I₃ se referme : la loi des nœuds est vérifiée. C'est le courant de neutre du point N′ qui assure l'équilibre interne.</span></figcaption>
+            </figure>
+            <p>Le courant de neutre au point N′ n'est pas nul : il vaut la somme des courants de l'une des deux étoiles. Le lien entre les deux neutres permet justement à ce courant de circuler d'une étoile à l'autre.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q8</span> Calculer P avec R et les tensions, puis vérifier P ≈ P₁ + P₂.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>Les condensateurs ne consomment pas de puissance active : toute la puissance active est dissipée dans les trois résistances. Chaque résistance voit la tension de sa branche :</p>
+            <div class="fblock">P = V<sub>RN′</sub>²/R + V<sub>SN′</sub>²/R + V<sub>TN′</sub>²/R
+P = 145,2²/72 + 162,1²/72 + 84,4²/72
+P = 21 083/72 + 26 276/72 + 7 123/72 = 757 W</div>
+            <p>Et <span class="f">P₁ + P₂ = 299,6 + 457,5 = 757,1 W</span>. L'accord est excellent : <strong>P ≈ P₁ + P₂</strong>.</p>
+            <p>Pourquoi la puissance active ne change-t-elle pas ? Parce que les condensateurs ne dissipent rien. Mais les tensions par phase, elles, ont changé : 145 V, 162 V et 84 V au lieu de 127 V. Certaines résistances dissipent donc plus, d'autres moins. Le total reste cohérent avec les deux wattmètres, qui mesurent le système à trois fils.</p>
+          </div>
+        </article>
+
+        <h3 id="partie-3-2">B · On retire le fil de neutre entre les deux charges</h3>
+        <p>On enlève le fil qui relie les deux points neutres. Le neutre du réseau n'est toujours pas utilisé : chaque étoile a maintenant son propre point neutre flottant.</p>
+        <figure class="figure">
+          <img src="assets/img/fig-q3b.svg" width="900" height="510" alt="Les deux étoiles sans liaison de neutre : N_R et N_C sont séparés, le condensateur de S reste débranché.">
+          <figcaption><b>Figure E</b><span>Configuration B. Le fil entre les deux neutres est retiré. Les deux étoiles sont indépendantes.</span></figcaption>
+        </figure>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q9</span> Redessiner le schéma du montage.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>Le schéma est celui de la figure E. On garde les trois phases, la charge résistive en étoile et la charge capacitive en étoile, mais on supprime le fil horizontal entre N<sub>R</sub> et N<sub>C</sub>. Le condensateur de la phase S reste débranché. Aucun neutre n'est relié au réseau.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q10</span> Noter les valeurs de I₁, I₂, P₁ et P₂.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <div class="readings">
+              <div><span>I₁ · ligne R</span><strong>3,57 <em>A</em></strong></div>
+              <div><span>I₂ · ligne S</span><strong>1,746 <em>A</em></strong></div>
+              <div><span>P₁ · W1</span><strong>346,5 <em>W</em></strong></div>
+              <div><span>P₂ · W2</span><strong>327,8 <em>W</em></strong></div>
+            </div>
+            <p>La somme vaut <span class="f">674,3 W</span>. Les deux puissances sont maintenant presque égales, alors que les courants diffèrent fortement : c'est un cas typique de charge déséquilibrée où P₁ et P₂ ne se lisent pas comme des puissances de phase.</p>
+            <figure class="photo photo--narrow">
+              <img src="assets/img/measure-3-floating.jpg" width="750" height="1000" alt="Wattmètres après retrait du neutre : 346,5 W et 327,8 W, courants 3,57 A et 1,746 A." loading="lazy">
+              <figcaption><b>Photo B</b><span>W1 = 346,5 W à 3,57 A ; W2 = 327,8 W à 1,746 A. Le fil de neutre est retiré.</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q11</span> Que vaut le potentiel du point neutre des capacités ? Et celui des résistances ?</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>Les trois résistances sont identiques : l'étoile résistive est équilibrée, même sans neutre. Son point neutre reste au centre du triangle, au potentiel du neutre du réseau :</p>
+            <div class="fblock">V<sub>N_R N</sub> = 0 V</div>
+            <p>L'étoile capacitive, elle, n'a que deux condensateurs égaux (sur R et T) : la branche S est ouverte. Son point neutre se place au milieu du segment R-T du diagramme, soit à <strong>63,5 V</strong> du neutre :</p>
+            <div class="fblock">V<sub>N_C N</sub> = 127 × cos 60° = 63,5 V</div>
+            <p>Chaque condensateur ne voit plus que :</p>
+            <div class="fblock">V<sub>C</sub> = |V<sub>R</sub> − V<sub>N_C</sub>| = |127∠0° − 63,5∠60°| = 110 V</div>
+            <p>En configuration A, les deux condensateurs encore en service voyaient 145 V (phase R) et 84 V (phase T). En B, ils voient tous les deux 110 V. Celui de R est donc moins sollicité, celui de T davantage ; au total, la puissance réactive diminue et le courant de la ligne R baisse de 3,67 A à 3,57 A.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q12</span> Calculer P avec R et les tensions, vérifier P ≈ P₁ + P₂.</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p>L'étoile résistive est équilibrée et son neutre est à 0 V : chaque résistance voit exactement la tension simple, 127 V.</p>
+            <div class="fblock">P = 3 × V² / R = 3 × 127² / 72 = 672 W</div>
+            <p>Or <span class="f">P₁ + P₂ = 346,5 + 327,8 = 674,3 W</span>. L'écart est de 0,3 % : <strong>P ≈ P₁ + P₂</strong> est vérifié.</p>
+            <p>Les condensateurs ne dissipent toujours rien. Seules les résistances comptent, et elles sont restées à 127 V. C'est pour cela que P est plus faible qu'en A : N′ n'est plus déplacé, les résistances ne voient plus 145 V ou 162 V.</p>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qa__q"><span class="qa__n">Q13</span> Peut-on calculer Q simplement ? Si oui, que vaut-elle ?</h3>
+          <div class="qa__a">
+            <span class="tag">Réponse</span>
+            <p><strong>Pas avec la formule des deux wattmètres.</strong> La charge est déséquilibrée : il n'y a plus un seul φ ni trois courants égaux, donc <span class="f">Q = √3(P₁ − P₂)</span> ne s'applique plus. Ici, elle donnerait <span class="f">√3 × (346,5 − 327,8) = 32 var</span>, ce qui est faux.</p>
+            <p><strong>Mais Q se calcule directement</strong>, car seuls les condensateurs sont réactifs. Ils sont deux, à 110 V :</p>
+            <div class="fblock">Q = −2 · C · ω · V<sub>C</sub>²
+Q = −2 × 66,7·10⁻⁶ × 314,16 × 110² = −507 var</div>
+            <p>Donc <strong>Q ≈ −0,51 kvar</strong>. Le signe est négatif : la charge est globalement capacitive. En configuration A, le même calcul donne −591 var, alors que la formule des deux wattmètres donnerait −273 var : l'écart montre bien que la formule est inutilisable en déséquilibré.</p>
+            <figure class="photo photo--narrow">
+              <img src="assets/img/sheet-3b.jpg" width="750" height="1000" alt="Feuille de calcul du groupe pour la configuration B : 3,57 A, 1,746 A, 345 W, 329 W et Q = -510 var." loading="lazy">
+              <figcaption><b>La feuille</b><span>Configuration B : I₁ = 3,57 A, I₂ = 1,746 A, P₁ = 345 W, P₂ = 329 W. Le groupe calcule Q ≈ −510 var, cohérent avec nos −507 var.</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <h3>Les deux configurations côte à côte</h3>
+        <div class="tablewrap">
+          <table>
+            <caption>Partie 3 — synthèse</caption>
+            <thead><tr><th scope="col">Grandeur</th><th scope="col">A · neutres liés</th><th scope="col">B · fil retiré</th></tr></thead>
+            <tbody>
+              <tr><td>I₁ (A)</td><td>3,67</td><td>3,57</td></tr>
+              <tr><td>I₂ (A)</td><td>2,22</td><td>1,746</td></tr>
+              <tr><td>P₁ (W)</td><td>299,6</td><td>346,5</td></tr>
+              <tr><td>P₂ (W)</td><td>457,5</td><td>327,8</td></tr>
+              <tr><td>P₁ + P₂ (W)</td><td>757,1</td><td>674,3</td></tr>
+              <tr><td>P calculé (W)</td><td>757</td><td>672</td></tr>
+              <tr><td>Neutre des résistances</td><td>N′ (45 V)</td><td>0 V</td></tr>
+              <tr><td>Neutre des capacités</td><td>N′ (45 V)</td><td>63,5 V</td></tr>
+              <tr><td>Q (calcul direct)</td><td>−591 var</td><td>−507 var</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Le point N′ de la configuration A se trouve à 45 V du neutre du réseau. Les tensions par phase y valent 145 V, 162 V et 84 V.</p>
+
+        <div class="callout callout--key">
+          <span class="callout__label">Bilan de la partie 3</span>
+          <p>Le fil entre les deux neutres fixe un point commun, mais ce point flotte. Sans lui, chaque étoile reprend son propre neutre : celui des résistances reste à 0 V car la charge est équilibrée, celui des capacités monte à 63,5 V. Dans les deux cas, <span class="f">P = P₁ + P₂</span> reste valable car le système est à trois fils ; <span class="f">Q = √3(P₁ − P₂)</span> ne l'est plus.</p>
+        </div>
+      </section>
+
+      <section class="part" id="fiche">
+        <div class="part__head">
+          <span class="part__num">★</span>
+          <div>
+            <h2>Fiche de révision</h2>
+            <p class="part__lede">Les formules, les valeurs et les réflexes à garder pour le compte rendu.</p>
+          </div>
+        </div>
+
+        <div class="recap">
+          <div class="recap__box">
+            <h3>Formules</h3>
+            <ul>
+              <li><span class="f">U = √3 · V</span></li>
+              <li><span class="f">P = P₁ + P₂</span></li>
+              <li><span class="f">Q = √3 · (P₁ − P₂)</span> (équilibré)</li>
+              <li><span class="f">tan φ = Q / P</span></li>
+              <li><span class="f">C = |Q| / (3 V² ω)</span></li>
+              <li><span class="f">L = 3 V² / (Q ω)</span></li>
+            </ul>
+          </div>
+          <div class="recap__box">
+            <h3>Valeurs du TP</h3>
+            <ul>
+              <li>R = 72 Ω par phase</li>
+              <li>C = 21,9 · 44,5 · 66,7 µF</li>
+              <li>L = 0,47 · 0,23 · 0,16 H</li>
+              <li>P = 2 238 W (2.1) · 757 W (3A) · 672 W (3B)</li>
+              <li>N_C = 63,5 V · V_C = 110 V</li>
+            </ul>
+          </div>
+          <div class="recap__box">
+            <h3>Réflexes</h3>
+            <ul>
+              <li>Q &lt; 0 : capacitif. Q &gt; 0 : inductif.</li>
+              <li>P₁ = P₂ ne veut pas dire « une phase chacun ».</li>
+              <li>Pour C et L, utiliser V, pas U.</li>
+              <li>En déséquilibré, Q ne se calcule pas avec les deux wattmètres.</li>
+              <li>Le neutre est inutile si la charge est équilibrée.</li>
+            </ul>
+          </div>
+          <div class="recap__box">
+            <h3>Les pièges</h3>
+            <ul>
+              <li>Une lecture négative est possible : garder le signe.</li>
+              <li>Un condensateur sur une charge résistive augmente le courant.</li>
+              <li>Le neutre lié entre deux charges n'est pas le neutre du réseau.</li>
+              <li>Une inductance sature : L dépend du courant.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p><a class="btn btn--outline btn--sm" href="questions.html">S'entraîner avec 24 questions →</a></p>
+      </section>
+
+      <section class="part" id="sources">
+        <h2>Sources et remarques</h2>
+        <p>Le sujet est le TP « Puissances en triphasé », Électricité 2<sup>e</sup> année, X. Galtier et J. Pigeron, 17/03/2020. Il est disponible en <a href="assets/docs/TP_Puiss_tri.pdf">PDF</a>.</p>
+        <p>Les valeurs viennent des feuilles de calcul du groupe et des photos prises sur le banc. Les photos des appareils et des afficheurs sont reproduites avec les valeurs lues. Les trois feuilles de calcul du TP (2.1, 3A et 3B) sont également reproduites. Les pages manuscrites relatives à l'autre TP (hystérésis, circuit magnétique) ne sont pas reprises ici : elles ne concernent pas les puissances en triphasé.</p>
+        <p>Les écarts de 1 à 2 % entre la feuille et les afficheurs sont normaux. Un relevé de TP n'est jamais exact au watt près : c'est la cohérence des ordres de grandeur et des signes qui compte.</p>
+      </section>
+
+    </div>
+
+    <aside class="toc" aria-label="Sommaire du TP">
+      <h2>Sommaire</h2>
+      <ol>
+        <li><a href="#avant">Avant de commencer</a></li>
+        <li><a href="#partie-2-1">2.1 · Charge résistive</a></li>
+        <li><a href="#partie-2-2">2.2 · Résistive + capacitive</a></li>
+        <li><a href="#partie-2-3">2.3 · Résistive + inductive</a></li>
+        <li><a href="#partie-3">3 · Charge déséquilibrée</a></li>
+        <li><a href="#partie-3-1" class="sub">A · neutres liés</a></li>
+        <li><a href="#partie-3-2" class="sub">B · fil retiré</a></li>
+        <li><a href="#fiche">Fiche de révision</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">
+          <img src="assets/img/favicon.svg" alt="" width="30" height="30">
+          <strong>Puissances en triphasé</strong>
+        </div>
+        <p>Site de révision du TP d'électricité 2<sup>e</sup> année. Les valeurs sont celles du banc ; elles varient de quelques pour cent d'une table à l'autre.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <a href="cours.html">Cours</a>
+        <a href="tp.html">TP corrigé</a>
+        <a href="questions.html">Questions flash</a>
+      </div>
+      <div>
+        <h3>Sources</h3>
+        <a href="assets/docs/TP_Puiss_tri.pdf">Le sujet (PDF)</a>
+        <a href="tp.html#sources">Photos et relevés</a>
+        <a href="cours.html#formulaire">Formulaire</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>TP Puissances en triphasé · X. Galtier et J. Pigeron · 17/03/2020</span>
+      <span>Relevés du groupe · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=3" defer></script>
+</body>
+</html>

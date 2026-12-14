@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 390" role="img" aria-label="Triangle des puissances : P, Q et S" font-family="'IBM Plex Mono', ui-monospace, monospace">
+<rect width="580" height="390" fill="#F7F4ED"/>
+<text x="30.0" y="34.0" font-size="13" fill="#15201E" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif">Triangle des puissances</text>
+<text x="30.0" y="54.0" font-size="10.5" fill="#69746E" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans', system-ui, sans-serif">relevé 2.3 · I = 3,70 A · cos φ = 0,91</text>
+<line x1="90.0" y1="322.0" x2="362.2" y2="322.0" stroke="#15201E" stroke-width="2.4" stroke-linecap="round" opacity="1"/>
+<line x1="362.2" y1="322.0" x2="362.2" y2="194.4" stroke="#15201E" stroke-width="2.4" stroke-linecap="round" opacity="1"/>
+<line x1="90.0" y1="322.0" x2="362.2" y2="194.4" stroke="#B44A22" stroke-width="2.8" stroke-linecap="round" opacity="1"/>
+<path d="M 347.2 322.0 L 347.2 307.0 L 362.2 307.0" fill="none" stroke="#C9C2B2" stroke-width="1.2"/>
+<text x="226.1" y="348.0" font-size="12" fill="#15201E" text-anchor="middle" font-weight="600">P = 2 430 W</text>
+<text x="388.2" y="252.2" font-size="12" fill="#15201E" text-anchor="start" font-weight="600">Q = 1 139 var</text>
+<text x="244.0" y="182.0" font-size="12" fill="#B44A22" text-anchor="start" font-weight="600">S = 2 663 VA</text>
+<polyline points="142.0,322.0 142.0,321.6 142.0,321.2 142.0,320.9 142.0,320.5 142.0,320.1 142.0,319.7 141.9,319.3 141.9,319.0 141.9,318.6 141.9,318.2 141.8,317.8 141.8,317.4 141.8,317.1 141.7,316.7 141.7,316.3 141.6,315.9 141.6,315.6 141.6,315.2 141.5,314.8 141.4,314.4 141.4,314.1 141.3,313.7 141.3,313.3 141.2,312.9 141.1,312.6 141.1,312.2 141.0,311.8 140.9,311.4 140.8,311.1 140.8,310.7 140.7,310.3 140.6,310.0 140.5,309.6 140.4,309.2 140.3,308.8 140.2,308.5 140.1,308.1 140.0,307.7 139.9,307.4 139.8,307.0 139.7,306.7 139.6,306.3 139.5,305.9 139.3,305.6 139.2,305.2 139.1,304.9 139.0,304.5 138.8,304.1 138.7,303.8 138.6,303.4 138.4,303.1 138.3,302.7 138.2,302.4 138.0,302.0 137.9,301.7 137.7,301.3 137.6,301.0 137.4,300.6 137.2,300.3 137.1,299.9" fill="none" stroke="#69746E" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4" opacity="1"/>
+<text x="152.0" y="304.0" font-size="11" fill="#69746E" text-anchor="start" font-weight="400">φ = 25°</text>
+<text x="76.0" y="312.0" font-size="11" fill="#69746E" text-anchor="end" font-weight="400">O</text>
+</svg>
